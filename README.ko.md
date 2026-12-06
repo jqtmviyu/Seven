@@ -9,17 +9,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/crismakes/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/crismakes/Seven?label=Latest%20Release" alt="Latest Release" /></a>
-  <a href="https://github.com/crismakes/Seven/releases"><img src="https://img.shields.io/github/downloads/crismakes/Seven/total?label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/jqtmviyu/Seven?label=Latest%20Release" alt="Latest Release" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases"><img src="https://img.shields.io/github/downloads/jqtmviyu/Seven/total?label=Downloads" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/macOS_14%2B-Apple_Silicon_%26_Intel-000000?logo=apple&amp;logoColor=white" alt="macOS 14+ (Apple Silicon &amp; Intel)" />
-  <img src="https://img.shields.io/badge/Apple-Notarized-2ea44f" alt="Apple Notarized" />
-  <a href="https://github.com/crismakes/Seven/actions/workflows/ci.yml"><img src="https://github.com/crismakes/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml"><img src="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 
-<h3 align="center"><a href="https://github.com/crismakes/Seven/releases/latest">최신 릴리스 다운로드</a></h3>
+<h3 align="center"><a href="https://github.com/jqtmviyu/Seven/releases/latest">최신 릴리스 다운로드</a></h3>
 
-<p align="center">Apple 서명 및 공증 완료 · MIT 오픈소스</p>
+<p align="center">로컬 서명 빌드 · MIT 오픈소스</p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong> · <a href="README.es.md">Español</a>
@@ -56,10 +55,10 @@ Apple Silicon 및 Intel Mac의 **macOS 14.0(Sonoma) 이상**에서 실행됩니�
 
 **직접 다운로드:**
 
-1. **Assets**에서 `.dmg`를 내려받아 열거나 `.zip`을 내려받아 압축을 풉니다. [GitHub 최신 릴리스](https://github.com/crismakes/Seven/releases/latest)
+1. **Assets**에서 `.zip`을 내려받아 압축을 풉니다. [GitHub 최신 릴리스](https://github.com/jqtmviyu/Seven/releases/latest)
 2. **Seven**을 **Applications(응용 프로그램)** 폴더로 드래그한 뒤 실행합니다.
 
-릴리스는 서명 및 공증되었습니다. 새 버전은 [GitHub Releases](https://github.com/crismakes/Seven/releases) 페이지에서 내려받으세요.
+이 빌드는 로컬 개발 서명만 사용하며 Apple Developer ID 서명과 공증이 없어 첫 실행이 Gatekeeper에 의해 차단됩니다. Finder에서 **Seven**을 마우스 오른쪽 버튼으로 클릭해 «열기»를 선택하거나 `xattr -dr com.apple.quarantine /Applications/Seven.app`을 실행하세요. 새 버전은 [GitHub Releases](https://github.com/jqtmviyu/Seven/releases) 페이지에서 내려받으세요.
 
 앱 간 선택 번역과 번역하여 바꾸기에는 **손쉬운 사용** 권한이 필요합니다.
 
@@ -78,7 +77,7 @@ Apple Silicon 및 Intel Mac의 **macOS 14.0(Sonoma) 이상**에서 실행됩니�
 소스에서 빌드하고 패키징하려면 **Xcode 26 이상**이 필요합니다. 패키지 매니페스트는 Swift tools 5.9를 선언하지만, 고정된 Markdown 의존성이 **Swift 6.2 이상**(Xcode 26 포함)을 요구합니다.
 
 ```sh
-git clone https://github.com/crismakes/Seven.git
+git clone https://github.com/jqtmviyu/Seven.git
 cd Seven
 
 swift build
@@ -91,7 +90,7 @@ swift test
 open Seven.app
 ```
 
-첫 빌드 시 SwiftPM이 고정된 의존성을 내려받습니다. 패키징 스크립트는 `SEVEN_SIGN_IDENTITY`에 지정된 인증서 이름이나 SHA-1 지문을 우선 사용하며, 미지정 시 키체인의 Developer ID Application, 그다음 로컬 개발 서명으로 대체합니다. `--local-signing`으로 Developer ID 자동 감지를 건너뛰거나 `--universal`로 Apple Silicon과 Intel 겸용 패키지를 만들 수 있습니다. 격리된 개발용 빌드는 `./build-app.sh release --variant dev`를 실행하세요.
+첫 빌드 시 SwiftPM이 고정된 의존성을 내려받습니다. 패키징 스크립트는 `SEVEN_SIGN_IDENTITY`에 지정된 인증서 이름이나 SHA-1 지문을 우선 사용하며, 미지정 시 키체인의 Developer ID Application, 그다음 로컬 개발 서명으로 대체합니다. `--local-signing`으로 Developer ID 자동 감지를 건너뛰고, `--adhoc`으로 인증서 없이 패키징하며, `--universal`로 Apple Silicon과 Intel 겸용 패키지를 만들 수 있습니다. 격리된 개발용 빌드는 `./build-app.sh release --variant dev`를 실행하세요.
 
 자세한 내용은 [엔지니어링 가이드라인(중국어 간체)](AGENTS.md) 및 [메인테이너 릴리스 가이드(중국어 간체)](Docs/Release.md)를 참고하세요.
 
@@ -107,4 +106,4 @@ Seven은 네이티브 Markdown 렌더링에 [swift-markdown](https://github.com/
 
 ## 라이선스 및 피드백
 
-Seven은 [MIT 라이선스](LICENSE)로 배포됩니다. 버그 제보 및 기능 제안은 [GitHub Issues](https://github.com/crismakes/Seven/issues), 사용자 지정 AI 프롬프트 공유와 질문은 [Discussions](https://github.com/crismakes/Seven/discussions)를 이용해 주세요. 비공개 보안 취약점 제보는 [SECURITY.md](SECURITY.md)를 참고하시기 바랍니다.
+Seven은 [MIT 라이선스](LICENSE)로 배포됩니다. 버그 제보 및 기능 제안은 [GitHub Issues](https://github.com/jqtmviyu/Seven/issues), 사용자 지정 AI 프롬프트 공유와 질문은 [Discussions](https://github.com/jqtmviyu/Seven/discussions)를 이용해 주세요. 비공개 보안 취약점 제보는 [SECURITY.md](SECURITY.md)를 참고하시기 바랍니다.

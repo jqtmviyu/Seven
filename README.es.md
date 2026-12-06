@@ -9,17 +9,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/crismakes/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/crismakes/Seven?label=Latest%20Release" alt="Latest Release" /></a>
-  <a href="https://github.com/crismakes/Seven/releases"><img src="https://img.shields.io/github/downloads/crismakes/Seven/total?label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/jqtmviyu/Seven?label=Latest%20Release" alt="Latest Release" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases"><img src="https://img.shields.io/github/downloads/jqtmviyu/Seven/total?label=Downloads" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/macOS_14%2B-Apple_Silicon_%26_Intel-000000?logo=apple&amp;logoColor=white" alt="macOS 14+ (Apple Silicon &amp; Intel)" />
-  <img src="https://img.shields.io/badge/Apple-Notarized-2ea44f" alt="Apple Notarized" />
-  <a href="https://github.com/crismakes/Seven/actions/workflows/ci.yml"><img src="https://github.com/crismakes/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml"><img src="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 
-<h3 align="center"><a href="https://github.com/crismakes/Seven/releases/latest">Descargar última versión</a></h3>
+<h3 align="center"><a href="https://github.com/jqtmviyu/Seven/releases/latest">Descargar última versión</a></h3>
 
-<p align="center">Firmada y notarizada por Apple · Código abierto (MIT)</p>
+<p align="center">Compilada con firma local · Código abierto (MIT)</p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong>
@@ -56,10 +55,10 @@ Seven funciona en **macOS 14.0 (Sonoma) o posterior** en Apple Silicon e Intel.
 
 **Descarga directa:**
 
-1. En **Assets**, descarga y abre el archivo `.dmg`, o descarga y descomprime el `.zip`. [Última versión en GitHub](https://github.com/crismakes/Seven/releases/latest)
+1. En **Assets**, descarga y descomprime el archivo `.zip`. [Última versión en GitHub](https://github.com/jqtmviyu/Seven/releases/latest)
 2. Arrastra **Seven** a **Aplicaciones** y ábrela desde allí.
 
-Las versiones están firmadas y notarizadas. Descarga las nuevas versiones desde la página de [GitHub Releases](https://github.com/crismakes/Seven/releases).
+Estas compilaciones usan una firma local de desarrollo, sin firma Developer ID ni notarización de Apple, así que Gatekeeper bloquea el primer inicio. Haz clic derecho en **Seven** desde el Finder y elige **Abrir**, o ejecuta `xattr -dr com.apple.quarantine /Applications/Seven.app`. Descarga las nuevas versiones desde la página de [GitHub Releases](https://github.com/jqtmviyu/Seven/releases).
 
 Concede permiso de **Accesibilidad** para la selección entre apps y Traducir y reemplazar.
 
@@ -78,7 +77,7 @@ Concede permiso de **Accesibilidad** para la selección entre apps y Traducir y 
 Usa **Xcode 26 o posterior** para compilar y empaquetar Seven. El paquete declara Swift tools 5.9, y la dependencia fijada de Markdown requiere **Swift 6.2 o posterior**, incluido en Xcode 26.
 
 ```sh
-git clone https://github.com/crismakes/Seven.git
+git clone https://github.com/jqtmviyu/Seven.git
 cd Seven
 
 swift build
@@ -91,7 +90,7 @@ swift test
 open Seven.app
 ```
 
-SwiftPM descarga las dependencias fijadas en la primera compilación. El script de empaquetado usa el nombre o huella SHA-1 del certificado en `SEVEN_SIGN_IDENTITY` si está definido; de lo contrario busca Developer ID Application en el llavero y recurre finalmente a la firma local de desarrollo. Usa `--local-signing` para omitir la detección automática de Developer ID o `--universal` para empaquetar para Apple Silicon e Intel. Para una compilación de desarrollo aislada, ejecuta `./build-app.sh release --variant dev`.
+SwiftPM descarga las dependencias fijadas en la primera compilación. El script de empaquetado usa el nombre o huella SHA-1 del certificado en `SEVEN_SIGN_IDENTITY` si está definido; de lo contrario busca Developer ID Application en el llavero y recurre finalmente a la firma local de desarrollo. Usa `--local-signing` para omitir la detección automática de Developer ID, `--adhoc` para empaquetar sin certificado, o `--universal` para empaquetar para Apple Silicon e Intel. Para una compilación de desarrollo aislada, ejecuta `./build-app.sh release --variant dev`.
 
 Consulta las [guías de ingeniería (chino simplificado)](AGENTS.md) y la [guía de publicación para mantenedores (chino simplificado)](Docs/Release.md).
 
@@ -107,4 +106,4 @@ Enlace de la comunidad: [LINUX DO](https://linux.do/).
 
 ## Licencia y comentarios
 
-Seven es código abierto bajo la [Licencia MIT](LICENSE). Reporta errores o sugiere mejoras en [GitHub Issues](https://github.com/crismakes/Seven/issues), comparte prompts de IA y preguntas en [Discussions](https://github.com/crismakes/Seven/discussions), o consulta [SECURITY.md](SECURITY.md) para reportes privados de seguridad.
+Seven es código abierto bajo la [Licencia MIT](LICENSE). Reporta errores o sugiere mejoras en [GitHub Issues](https://github.com/jqtmviyu/Seven/issues), comparte prompts de IA y preguntas en [Discussions](https://github.com/jqtmviyu/Seven/discussions), o consulta [SECURITY.md](SECURITY.md) para reportes privados de seguridad.

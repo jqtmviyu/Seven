@@ -10,16 +10,18 @@ Seven 是原生 macOS 效率套件（AI 翻译），以 Swift Package 构建。�
 | 改界面组件、主题、反馈或无障碍 | [设计规范](Docs/Seven设计规范.md)，再读对应模块页 |
 | 改翻译浮窗、服务请求、划词或输入框写回 | [翻译与原地替换](Docs/modules/翻译与原地替换.md) |
 | 改首次引导、设置导航、服务编辑或验证 | [设置与服务草稿](Docs/modules/设置与服务草稿.md) |
-| 签名、公证、制作 DMG 或发布版本 | [发版与公证](Docs/Release.md) |
+| 签名、公证、制作 DMG 或发布版本 | [发版](Docs/Release.md) |
 
 ## 常用命令
 
 ```sh
 swift build              # CI 以 -warnings-as-errors 构建，须零警告
 swift test               # 每次提交前运行，须全部通过
-./build-app.sh release   # 打包当前架构；--variant <name> 生成独立 Bundle ID 与数据目录的试用包
-./Tools/release.sh       # Universal 发布包与公证
+./build-app.sh release   # 打包当前架构；--variant <name> 生成独立 Bundle ID 与数据目录的试用包；--adhoc 跳过证书
+./Tools/release.sh       # 本机 Universal 发布包与公证
 ```
+
+推送 `v<version>` 标签会触发 GitHub Actions 构建并发布 GitHub Release，详见 [发版](Docs/Release.md)。
 
 ## 由测试执行的规则
 
@@ -33,7 +35,7 @@ swift test               # 每次提交前运行，须全部通过
 4. 新增用户可见文案用简体中文并沿用现有界面用语，同时补齐其余五种语言。
 5. 行为变更时原地改该行为的主定义，删除失效描述；历史留在提交记录。
 6. 自动化测试验证可观察的行为契约：核心逻辑、协议解析、状态转换与取消、持久化与迁移、隐私边界，以及导出像素、命中与焦点等影响正确性的约定。优先经生产逻辑断言结果，必经 AppKit 时用最小夹具。不为视觉样式、控件结构、菜单顺序、默认值写测试或一次性快照，这些靠试用验收。
-7. 打包需要 Developer ID Application 证书或本机开发签名钥匙串；沙箱只运行 `swift build` 和 `swift test`；打包前退出正在运行的 Seven。
+7. 打包需要 Developer ID Application 证书或本机开发签名钥匙串，CI 用 `--adhoc` 免证书打包但产物未公证；沙箱只运行 `swift build` 和 `swift test`；打包前退出正在运行的 Seven。
 8. 禁止私自新增用户未明确要求的功能、按钮、入口或设置项；如发现需求提到仓库内原本不存在的功能，须先核实并向用户确认，不得擅自补造。
 
 ## 协作与审查

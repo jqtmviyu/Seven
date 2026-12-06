@@ -8,8 +8,9 @@ configuration="release"
 variant=""
 universal=false
 local_signing=false
+adhoc_signing=false
 usage() {
-  print -u2 "用法：./build-app.sh [release|debug] [--variant <name>] [--universal] [--local-signing]"
+  print -u2 "用法：./build-app.sh [release|debug] [--variant <name>] [--universal] [--local-signing] [--adhoc]"
   exit 2
 }
 if (( $# > 0 )) && [[ "$1" == release || "$1" == debug ]]; then
@@ -26,6 +27,7 @@ while (( $# > 0 )); do
       ;;
     --universal) universal=true ;;
     --local-signing) local_signing=true ;;
+    --adhoc) adhoc_signing=true ;;
     *) usage ;;
   esac
   shift
@@ -55,42 +57,47 @@ if [[ -n "$variant" ]]; then
 fi
 # Exit early if signing credentials are missing, preserving the existing trial bundle.
 signing_arguments=(--force)
-identity_record=""
-if [[ -n "${SEVEN_SIGN_IDENTITY:-}" ]]; then
-  identity_record="$(find_signing_identity "$SEVEN_SIGN_IDENTITY")"
-  if [[ -z "$identity_record" ]]; then
-    print -u2 "未找到 SEVEN_SIGN_IDENTITY 指定的可用签名身份。请检查证书及其私钥。"
-    exit 1
-  fi
-elif [[ "$local_signing" == false ]]; then
-  identity_record="$(find_signing_identity "" true)"
-fi
-
-if [[ -n "$identity_record" ]]; then
-  IFS=$'\t' read -r signing_identity identity_name <<< "$identity_record"
-  case "$identity_name" in
-    "Developer ID Application:"*|"Apple Development:"*|"Apple Distribution:"*|"Mac Developer:"*|"3rd Party Mac Developer Application:"*)
-      signing_arguments+=(--options runtime --timestamp)
-      ;;
-    *) signing_arguments+=(--timestamp=none) ;;
-  esac
+if [[ "$adhoc_signing" == true ]]; then
+  # Ad-hoc signing needs no certificate, so CI can package a universal build without a developer keychain.
+  signing_arguments+=(--sign -)
 else
-  signing_dir="$HOME/Library/Application Support/Seven/BuildSigning"
-  signing_keychain="$signing_dir/SevenBuild.keychain-db"
-  signing_password_file="$signing_dir/keychain-password"
-  if [[ ! -f "$signing_keychain" || ! -f "$signing_password_file" ]]; then
-    print -u2 "本机开发签名尚未配置。请先运行 ./setup-local-signing.sh。"
-    exit 1
+  identity_record=""
+  if [[ -n "${SEVEN_SIGN_IDENTITY:-}" ]]; then
+    identity_record="$(find_signing_identity "$SEVEN_SIGN_IDENTITY")"
+    if [[ -z "$identity_record" ]]; then
+      print -u2 "未找到 SEVEN_SIGN_IDENTITY 指定的可用签名身份。请检查证书及其私钥。"
+      exit 1
+    fi
+  elif [[ "$local_signing" == false ]]; then
+    identity_record="$(find_signing_identity "" true)"
   fi
-  security unlock-keychain -p "$(<"$signing_password_file")" "$signing_keychain"
-  signing_identity="$(security find-identity -v -p codesigning "$signing_keychain" | awk '/"Seven Local Development"/ && !found++ { print $2 }')"
-  if [[ -z "$signing_identity" ]]; then
-    print -u2 "Seven Local Development 签名身份不可用。请重新运行 ./setup-local-signing.sh。"
-    exit 1
+
+  if [[ -n "$identity_record" ]]; then
+    IFS=$'\t' read -r signing_identity identity_name <<< "$identity_record"
+    case "$identity_name" in
+      "Developer ID Application:"*|"Apple Development:"*|"Apple Distribution:"*|"Mac Developer:"*|"3rd Party Mac Developer Application:"*)
+        signing_arguments+=(--options runtime --timestamp)
+        ;;
+      *) signing_arguments+=(--timestamp=none) ;;
+    esac
+  else
+    signing_dir="$HOME/Library/Application Support/Seven/BuildSigning"
+    signing_keychain="$signing_dir/SevenBuild.keychain-db"
+    signing_password_file="$signing_dir/keychain-password"
+    if [[ ! -f "$signing_keychain" || ! -f "$signing_password_file" ]]; then
+      print -u2 "本机开发签名尚未配置。请先运行 ./setup-local-signing.sh。"
+      exit 1
+    fi
+    security unlock-keychain -p "$(<"$signing_password_file")" "$signing_keychain"
+    signing_identity="$(security find-identity -v -p codesigning "$signing_keychain" | awk '/"Seven Local Development"/ && !found++ { print $2 }')"
+    if [[ -z "$signing_identity" ]]; then
+      print -u2 "Seven Local Development 签名身份不可用。请重新运行 ./setup-local-signing.sh。"
+      exit 1
+    fi
+    signing_arguments+=(--keychain "$signing_keychain" --timestamp=none)
   fi
-  signing_arguments+=(--keychain "$signing_keychain" --timestamp=none)
+  signing_arguments+=(--sign "$signing_identity")
 fi
-signing_arguments+=(--sign "$signing_identity")
 
 tmp_dir="$(mktemp -d "$project_dir/.build/seven-app.XXXXXX")"
 app="$tmp_dir/$app_name.app"

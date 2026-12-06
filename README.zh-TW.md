@@ -9,17 +9,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/crismakes/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/crismakes/Seven?label=Latest%20Release" alt="Latest Release" /></a>
-  <a href="https://github.com/crismakes/Seven/releases"><img src="https://img.shields.io/github/downloads/crismakes/Seven/total?label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/jqtmviyu/Seven?label=Latest%20Release" alt="Latest Release" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases"><img src="https://img.shields.io/github/downloads/jqtmviyu/Seven/total?label=Downloads" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/macOS_14%2B-Apple_Silicon_%26_Intel-000000?logo=apple&amp;logoColor=white" alt="macOS 14+ (Apple Silicon &amp; Intel)" />
-  <img src="https://img.shields.io/badge/Apple-Notarized-2ea44f" alt="Apple Notarized" />
-  <a href="https://github.com/crismakes/Seven/actions/workflows/ci.yml"><img src="https://github.com/crismakes/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml"><img src="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 
-<h3 align="center"><a href="https://github.com/crismakes/Seven/releases/latest">下載最新版本</a></h3>
+<h3 align="center"><a href="https://github.com/jqtmviyu/Seven/releases/latest">下載最新版本</a></h3>
 
-<p align="center">Apple 簽名與公證 · MIT 開源</p>
+<p align="center">本機簽名建置 · MIT 開源</p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
@@ -56,10 +55,10 @@
 
 **直接下載安裝檔：**
 
-1. 在 **Assets** 下載並開啟 `.dmg`，或下載並解壓縮 `.zip`。[GitHub 最新版本](https://github.com/crismakes/Seven/releases/latest)
+1. 在 **Assets** 下載並解壓縮 `.zip`。[GitHub 最新版本](https://github.com/jqtmviyu/Seven/releases/latest)
 2. 將 **Seven** 拖曳至 **Applications（應用程式）**，再從應用程式資料夾開啟。
 
-版本已簽名並公證。請前往 [GitHub Releases](https://github.com/crismakes/Seven/releases) 頁面下載新版本。
+這些建置使用本機開發簽名，沒有 Apple Developer ID 簽名與公證，首次開啟會被 Gatekeeper 攔截。請在 Finder 中右鍵點擊 **Seven** 並選擇「打開」，或執行 `xattr -dr com.apple.quarantine /Applications/Seven.app`。請前往 [GitHub Releases](https://github.com/jqtmviyu/Seven/releases) 頁面下載新版本。
 
 跨 App 劃詞與「翻譯並替換」需要**輔助使用**權限。
 
@@ -78,7 +77,7 @@
 從原始碼建置與封裝需使用 **Xcode 26 或更新版本**。套件宣告的 Swift 工具版本為 5.9，鎖定的 Markdown 相依套件實際需要 **Swift 6.2 或更新版本**（已內含於 Xcode 26）。
 
 ```sh
-git clone https://github.com/crismakes/Seven.git
+git clone https://github.com/jqtmviyu/Seven.git
 cd Seven
 
 swift build
@@ -91,7 +90,7 @@ swift test
 open Seven.app
 ```
 
-SwiftPM 會在首次建置時抓取鎖定的相依套件。封裝腳本優先使用 `SEVEN_SIGN_IDENTITY` 指定的憑證名稱或 SHA-1 指紋，其次搜尋鑰匙圈中的 Developer ID Application，最後回退至本機開發簽名。可加上 `--local-signing` 略過 Developer ID 自動偵測，或使用 `--universal` 同時封裝 Apple 晶片與 Intel 通用版；若需獨立的開發試用包，請執行 `./build-app.sh release --variant dev`。
+SwiftPM 會在首次建置時抓取鎖定的相依套件。封裝腳本優先使用 `SEVEN_SIGN_IDENTITY` 指定的憑證名稱或 SHA-1 指紋，其次搜尋鑰匙圈中的 Developer ID Application，最後回退至本機開發簽名。可加上 `--local-signing` 略過 Developer ID 自動偵測、`--adhoc` 免憑證封裝，或使用 `--universal` 同時封裝 Apple 晶片與 Intel 通用版；若需獨立的開發試用包，請執行 `./build-app.sh release --variant dev`。
 
 詳見[工程規範](AGENTS.md)與[維護者發版指南（簡體中文）](Docs/Release.md)。
 
@@ -107,4 +106,4 @@ Seven 的原生 Markdown 排版採用 [swift-markdown](https://github.com/swiftl
 
 ## 授權與回饋
 
-Seven 採用 [MIT 授權](LICENSE)開源。歡迎在 [GitHub Issues](https://github.com/crismakes/Seven/issues) 回報問題或提出建議，在 [Discussions](https://github.com/crismakes/Seven/discussions) 分享自訂 AI 提示詞與交流用法；安全或隱私弱點請依 [SECURITY.md](SECURITY.md) 私密回報。
+Seven 採用 [MIT 授權](LICENSE)開源。歡迎在 [GitHub Issues](https://github.com/jqtmviyu/Seven/issues) 回報問題或提出建議，在 [Discussions](https://github.com/jqtmviyu/Seven/discussions) 分享自訂 AI 提示詞與交流用法；安全或隱私弱點請依 [SECURITY.md](SECURITY.md) 私密回報。

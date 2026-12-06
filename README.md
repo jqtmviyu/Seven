@@ -9,17 +9,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/crismakes/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/crismakes/Seven?label=Latest%20Release" alt="Latest Release" /></a>
-  <a href="https://github.com/crismakes/Seven/releases"><img src="https://img.shields.io/github/downloads/crismakes/Seven/total?label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/jqtmviyu/Seven?label=Latest%20Release" alt="Latest Release" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases"><img src="https://img.shields.io/github/downloads/jqtmviyu/Seven/total?label=Downloads" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/macOS_14%2B-Apple_Silicon_%26_Intel-000000?logo=apple&amp;logoColor=white" alt="macOS 14+ (Apple Silicon &amp; Intel)" />
-  <img src="https://img.shields.io/badge/Apple-Notarized-2ea44f" alt="Apple Notarized" />
-  <a href="https://github.com/crismakes/Seven/actions/workflows/ci.yml"><img src="https://github.com/crismakes/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml"><img src="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 
-<h3 align="center"><a href="https://github.com/crismakes/Seven/releases/latest">Download Latest Release</a></h3>
+<h3 align="center"><a href="https://github.com/jqtmviyu/Seven/releases/latest">Download Latest Release</a></h3>
 
-<p align="center">Signed &amp; Notarized by Apple · Open source (MIT)</p>
+<p align="center">Locally signed build · Open source (MIT)</p>
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
@@ -56,10 +55,10 @@ Seven runs on **macOS 14.0 (Sonoma) or later** on Apple Silicon and Intel.
 
 **Download directly:**
 
-1. Under **Assets**, download and open the `.dmg`, or download and unzip the `.zip`. [Latest GitHub Release](https://github.com/crismakes/Seven/releases/latest)
+1. Under **Assets**, download and unzip the `.zip`. [Latest GitHub Release](https://github.com/jqtmviyu/Seven/releases/latest)
 2. Drag **Seven** into **Applications**, then open it from there.
 
-Releases are signed and notarized. Download new versions from the [GitHub Releases](https://github.com/crismakes/Seven/releases) page.
+These builds are signed with a local development identity, not a Developer ID, so Gatekeeper blocks the first launch. Right-click **Seven** in Finder and choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/Seven.app`. Download new versions from the [GitHub Releases](https://github.com/jqtmviyu/Seven/releases) page.
 
 Grant **Accessibility** for cross-app selection and Translate & Replace.
 
@@ -78,7 +77,7 @@ Grant **Accessibility** for cross-app selection and Translate & Replace.
 Use **Xcode 26 or later** to build and package Seven. The package declares Swift tools 5.9, and the pinned Markdown dependency requires **Swift 6.2 or later**, which Xcode 26 includes.
 
 ```sh
-git clone https://github.com/crismakes/Seven.git
+git clone https://github.com/jqtmviyu/Seven.git
 cd Seven
 
 swift build
@@ -91,7 +90,7 @@ swift test
 open Seven.app
 ```
 
-SwiftPM fetches the pinned dependencies on the first build. The packaging script uses the certificate name or SHA-1 fingerprint in `SEVEN_SIGN_IDENTITY` when set. Otherwise, it looks for Developer ID Application in the keychain search list, then falls back to the local signing identity. Use `--local-signing` to skip Developer ID auto-detection or `--universal` to package for both Apple Silicon and Intel. For an isolated development build, run `./build-app.sh release --variant dev`.
+SwiftPM fetches the pinned dependencies on the first build. The packaging script uses the certificate name or SHA-1 fingerprint in `SEVEN_SIGN_IDENTITY` when set. Otherwise, it looks for Developer ID Application in the keychain search list, then falls back to the local signing identity. Use `--local-signing` to skip Developer ID auto-detection, `--adhoc` to package without any certificate, or `--universal` to package for both Apple Silicon and Intel. For an isolated development build, run `./build-app.sh release --variant dev`.
 
 See [engineering guidelines](AGENTS.md) and the [maintainer release guide (Simplified Chinese)](Docs/Release.md).
 
@@ -107,4 +106,4 @@ Community link: [LINUX DO](https://linux.do/).
 
 ## License & Feedback
 
-Seven is open source under the [MIT License](LICENSE). Report bugs or request features on [GitHub Issues](https://github.com/crismakes/Seven/issues), share custom AI prompts and questions in [Discussions](https://github.com/crismakes/Seven/discussions), or see [SECURITY.md](SECURITY.md) for private security reporting.
+Seven is open source under the [MIT License](LICENSE). Report bugs or request features on [GitHub Issues](https://github.com/jqtmviyu/Seven/issues), share custom AI prompts and questions in [Discussions](https://github.com/jqtmviyu/Seven/discussions), or see [SECURITY.md](SECURITY.md) for private security reporting.
