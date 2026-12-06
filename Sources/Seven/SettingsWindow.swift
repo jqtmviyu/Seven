@@ -13,18 +13,10 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         inputHotKeyManager: HotKeyManager,
         replacementHotKeyManager: HotKeyManager,
         hotKeyManager: HotKeyManager,
-        screenshotHotKeyManager: HotKeyManager,
-        imageTranslationHotKeyManager: HotKeyManager,
-        pinVisibilityHotKeyManager: HotKeyManager, clipboardPinHotKeyManager: HotKeyManager,
-        ocrShortcuts:OCRShortcuts? = nil,
-        imageEntryShortcuts:ImageEntryShortcuts? = nil,
-        closePinHotKeyManager:HotKeyManager? = nil,closeAllPinsHotKeyManager:HotKeyManager? = nil,
-        regionCaptureHotKeyManager:HotKeyManager? = nil,fullCaptureHotKeyManager:HotKeyManager? = nil,previousCaptureHotKeyManager:HotKeyManager? = nil,
         launchAtLogin: LaunchAtLoginController,
         history: HistoryStore,
         dictionaryManager: ECDictionaryManager,
-        diagnostics: DiagnosticLogging,
-        updater: AppUpdater
+        diagnostics: DiagnosticLogging
     ) {
         self.launchAtLogin = launchAtLogin
         makeWindow = { [sectionRequests] in
@@ -47,22 +39,10 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
                 replacementHotKeyManager: replacementHotKeyManager,
                 inputHotKeyManager: inputHotKeyManager,
                 hotKeyManager: hotKeyManager,
-                screenshotHotKeyManager: screenshotHotKeyManager,
-                imageTranslationHotKeyManager: imageTranslationHotKeyManager,
-                pinVisibilityHotKeyManager: pinVisibilityHotKeyManager, clipboardPinHotKeyManager: clipboardPinHotKeyManager,
-                regionCaptureHotKeyManager:regionCaptureHotKeyManager ?? .regionCapture(),
-                fullCaptureHotKeyManager:fullCaptureHotKeyManager ?? HotKeyManager(storageKey:"fullCaptureHotKey.v1",identifierID:8,allowsUnset:true),
-                previousCaptureHotKeyManager:previousCaptureHotKeyManager ?? HotKeyManager(storageKey:"previousCaptureHotKey.v1",identifierID:9,allowsUnset:true),
-                closePinHotKeyManager:closePinHotKeyManager ?? ScreenshotPinShortcuts.closeCurrent(),
-                closeAllPinsHotKeyManager:closeAllPinsHotKeyManager ?? ScreenshotPinShortcuts.closeAll(),
-                ocrShortcuts:ocrShortcuts ?? OCRShortcuts(),
-                imageEntryShortcuts:imageEntryShortcuts ?? ImageEntryShortcuts(),
-                toolbarPreferences:.shared,
                 launchAtLogin: launchAtLogin,
                 history: history,
                 dictionaryManager: dictionaryManager,
                 diagnostics: diagnostics,
-                updater: updater,
                 sectionRequests: sectionRequests
             ))
             window.center()

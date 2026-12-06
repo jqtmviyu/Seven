@@ -47,7 +47,7 @@ final class SettingsTextFocusTests: XCTestCase {
         defer { window.close() }
         host.layoutSubtreeIfNeeded()
 
-        let descendants = screenshotDescendants(of: host)
+        let descendants = viewDescendants(of: host)
         let address = try XCTUnwrap(descendants.compactMap { $0 as? NSTextField }
             .first { $0.accessibilityLabel() == "Endpoint" })
         let secure = try XCTUnwrap(descendants.compactMap { $0 as? NSSecureTextField }.first)
@@ -78,7 +78,7 @@ final class SettingsTextFocusTests: XCTestCase {
         window.contentView = host
         defer { window.close() }
         host.layoutSubtreeIfNeeded()
-        let children = screenshotDescendants(of: host)
+        let children = viewDescendants(of: host)
         let fields = children.compactMap { $0 as? NSTextField }
         let address = try XCTUnwrap(fields.first { $0.accessibilityLabel() == "Endpoint" })
         let secure = try XCTUnwrap(fields.compactMap { $0 as? NSSecureTextField }.first)

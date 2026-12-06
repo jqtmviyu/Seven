@@ -24,7 +24,7 @@ final class ThemeManager {
     private(set) var appearanceMode: AppearanceMode
     private(set) var lightThemeID: String
     private(set) var darkThemeID: String
-    /// Full theme for content windows: translation panel, pins, OCR results, screenshot tools, history.
+    /// Full theme for content windows: translation panel, history and the floating result window.
     private(set) var palette: ThemePalette
     /// macOS surfaces with the theme's accent, for settings, onboarding, and permission guides.
     private(set) var chromePalette: ThemePalette

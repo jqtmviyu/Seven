@@ -3,23 +3,23 @@ import XCTest
 import os
 @testable import Seven
 
-private struct SmartAccessibilityAttributesMock: FrozenSmartAccessibilityAttributes {
+private struct SmartAccessibilityAttributesMock: AccessibilityModeAttributes {
     struct Write: Equatable, Sendable {
         let pid: pid_t
-        let attribute: FrozenSmartAccessibilityAttribute
+        let attribute: AccessibilityModeAttribute
         let value: Bool
     }
     struct State: Sendable {
-        var values: [pid_t: [FrozenSmartAccessibilityAttribute: Bool]]
-        var ignored: Set<FrozenSmartAccessibilityAttribute> = []
+        var values: [pid_t: [AccessibilityModeAttribute: Bool]]
+        var ignored: Set<AccessibilityModeAttribute> = []
         var writes: [Write] = []
     }
     let storage: OSAllocatedUnfairLock<State>
-    init(_ values: [pid_t: [FrozenSmartAccessibilityAttribute: Bool]], ignored: Set<FrozenSmartAccessibilityAttribute> = []) {
+    init(_ values: [pid_t: [AccessibilityModeAttribute: Bool]], ignored: Set<AccessibilityModeAttribute> = []) {
         storage = OSAllocatedUnfairLock(initialState: State(values: values, ignored: ignored))
     }
-    func read(_ attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> Bool? { storage.withLock { $0.values[pid]?[attribute] } }
-    func set(_ value: Bool, for attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> AXError {
+    func read(_ attribute: AccessibilityModeAttribute, in pid: pid_t) -> Bool? { storage.withLock { $0.values[pid]?[attribute] } }
+    func set(_ value: Bool, for attribute: AccessibilityModeAttribute, in pid: pid_t) -> AXError {
         storage.withLock {
             $0.writes.append(.init(pid: pid, attribute: attribute, value: value))
             if !$0.ignored.contains(attribute), $0.values[pid]?[attribute] != nil { $0.values[pid]?[attribute] = value }
@@ -29,10 +29,10 @@ private struct SmartAccessibilityAttributesMock: FrozenSmartAccessibilityAttribu
     var writes: [Write] { storage.withLock { $0.writes } }
 }
 
-final class FrozenSmartAccessibilityTests: XCTestCase {
+final class AccessibilityModeSessionTests: XCTestCase {
     func testManualModeIsRequestedOncePerProcessAndRestoredOnceAtEnd() async {
         let backend = SmartAccessibilityAttributesMock([1: [.manual: false, .enhanced: false]])
-        let session = FrozenSmartAccessibilitySession(attributes: backend)
+        let session = AccessibilityModeSession(attributes: backend)
         XCTAssertTrue(session.prepare(1))
         XCTAssertTrue(backend.read(.manual, in: 1) == true)
         XCTAssertFalse(session.prepare(1))
@@ -44,7 +44,7 @@ final class FrozenSmartAccessibilityTests: XCTestCase {
     func testEnhancedModeFallbackUsesReadbackAndRestoresRuntimeState() async {
         // Simulates the native bridge: manual is unreadable; real state written to enhanced can be read back instead of relying on the setter return code.
         let backend = SmartAccessibilityAttributesMock([9: [.enhanced: false]])
-        let session = FrozenSmartAccessibilitySession(attributes: backend)
+        let session = AccessibilityModeSession(attributes: backend)
         XCTAssertTrue(session.prepare(9))
         XCTAssertEqual(backend.writes, [.init(pid: 9, attribute: .enhanced, value: true)])
         await session.finish().value
@@ -53,7 +53,7 @@ final class FrozenSmartAccessibilityTests: XCTestCase {
     }
     func testAlreadyEnabledModeIsNeverDisabledAndUnknownAttributesAreNotWritten() async {
         let backend = SmartAccessibilityAttributesMock([1: [.manual: true, .enhanced: false], 2: [.enhanced: true], 3: [:]])
-        let session = FrozenSmartAccessibilitySession(attributes: backend)
+        let session = AccessibilityModeSession(attributes: backend)
         XCTAssertFalse(session.prepare(1)); XCTAssertFalse(session.prepare(2)); XCTAssertFalse(session.prepare(3))
         await session.finish().value
         XCTAssertTrue(backend.writes.isEmpty)
@@ -62,7 +62,7 @@ final class FrozenSmartAccessibilityTests: XCTestCase {
     }
     func testFailedPreparationFallsBackWithoutClaimingWarmupAndFinishPreventsLateEnable() async {
         let backend = SmartAccessibilityAttributesMock([1: [.manual: false, .enhanced: false]], ignored: [.manual, .enhanced])
-        let session = FrozenSmartAccessibilitySession(attributes: backend)
+        let session = AccessibilityModeSession(attributes: backend)
         XCTAssertFalse(session.prepare(1))
         XCTAssertEqual(backend.writes.count, 2)
         await session.finish().value
@@ -71,7 +71,7 @@ final class FrozenSmartAccessibilityTests: XCTestCase {
     }
     func testChangedProcessesAreIndependentAndExternallyDisabledModeIsNotReenabledOnFinish() async {
         let backend = SmartAccessibilityAttributesMock([1: [.manual: false], 2: [.enhanced: false]])
-        let session = FrozenSmartAccessibilitySession(attributes: backend)
+        let session = AccessibilityModeSession(attributes: backend)
         XCTAssertTrue(session.prepare(1)); XCTAssertTrue(session.prepare(2))
         _ = backend.set(false, for: .manual, in: 1)
         let before = backend.writes.count
@@ -83,7 +83,7 @@ final class FrozenSmartAccessibilityTests: XCTestCase {
 
     func testFinishingAnUnpublishedManualModeCancelsThePendingEnable() async {
         let backend = SmartAccessibilityAttributesMock([1: [.manual: false]], ignored: [.manual])
-        let session = FrozenSmartAccessibilitySession(attributes: backend, restorations: .init())
+        let session = AccessibilityModeSession(attributes: backend, restorations: .init())
         XCTAssertTrue(session.requestManualAccessibility(1))
         XCTAssertEqual(backend.read(.manual, in: 1), false)
 
@@ -96,7 +96,7 @@ final class FrozenSmartAccessibilityTests: XCTestCase {
 
     func testManualAccessibilityAlreadyEnabledDoesNotRequestWarmup() async {
         let backend = SmartAccessibilityAttributesMock([1: [.manual: true], 2: [.enhanced: false]])
-        let session = FrozenSmartAccessibilitySession(attributes: backend, restorations: .init())
+        let session = AccessibilityModeSession(attributes: backend, restorations: .init())
 
         XCTAssertFalse(session.requestManualAccessibility(1))
         XCTAssertFalse(session.requestManualAccessibility(2))
@@ -106,10 +106,10 @@ final class FrozenSmartAccessibilityTests: XCTestCase {
     }
 }
 
-extension FrozenSmartAccessibilityTests {
+extension AccessibilityModeSessionTests {
     func testConcurrentPreparationAndFinishCannotLeaveModeEnabledOrReactivateSession() async {
         let backend = SmartAccessibilityAttributesMock([1: [.manual: false]])
-        let session = FrozenSmartAccessibilitySession(attributes: backend)
+        let session = AccessibilityModeSession(attributes: backend)
         DispatchQueue.concurrentPerform(iterations: 32) { index in
             if index % 4 == 0 { session.finish() }
             else { _ = session.prepare(1) }
@@ -124,13 +124,13 @@ extension FrozenSmartAccessibilityTests {
 }
 
 /// Uses a semaphore to simulate an unresponsive external app without touching system AX or real apps.
-private final class BlockingSmartAccessibilityMock: FrozenSmartAccessibilityAttributes, @unchecked Sendable {
+private final class BlockingSmartAccessibilityMock: AccessibilityModeAttributes, @unchecked Sendable {
     let backend = SmartAccessibilityAttributesMock([1: [.manual: false]])
     let entered = DispatchSemaphore(value: 0)
     let release = DispatchSemaphore(value: 0)
     private let blockNextRead = OSAllocatedUnfairLock(initialState: false)
     func block() { blockNextRead.withLock { $0 = true } }
-    func read(_ attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> Bool? {
+    func read(_ attribute: AccessibilityModeAttribute, in pid: pid_t) -> Bool? {
         let shouldBlock = blockNextRead.withLock { value in
             let previous = value; value = false; return previous
         }
@@ -140,15 +140,15 @@ private final class BlockingSmartAccessibilityMock: FrozenSmartAccessibilityAttr
         }
         return backend.read(attribute, in: pid)
     }
-    func set(_ value: Bool, for attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> AXError {
+    func set(_ value: Bool, for attribute: AccessibilityModeAttribute, in pid: pid_t) -> AXError {
         backend.set(value, for: attribute, in: pid)
     }
 }
 
-extension FrozenSmartAccessibilityTests {
+extension AccessibilityModeSessionTests {
     func testFinishingSessionDoesNotWaitForBlockedPreparation() async {
         let backend = BlockingSmartAccessibilityMock()
-        let session = FrozenSmartAccessibilitySession(attributes: backend)
+        let session = AccessibilityModeSession(attributes: backend)
         backend.block()
         let prepared = DispatchSemaphore(value: 0)
         DispatchQueue.global().async { _ = session.prepare(1); prepared.signal() }
@@ -167,8 +167,8 @@ extension FrozenSmartAccessibilityTests {
 
     func testNextSessionWaitsForPreviousRestorationBeforeEnablingMode() async {
         let backend = BlockingSmartAccessibilityMock()
-        let first = FrozenSmartAccessibilitySession(attributes: backend)
-        let second = FrozenSmartAccessibilitySession(attributes: backend)
+        let first = AccessibilityModeSession(attributes: backend)
+        let second = AccessibilityModeSession(attributes: backend)
         XCTAssertTrue(first.prepare(1))
         backend.block()
         first.finish()
@@ -193,7 +193,7 @@ extension FrozenSmartAccessibilityTests {
 
     func testFinishingSessionDoesNotPerformBlockingRestorationOnCaller() async {
         let backend = BlockingSmartAccessibilityMock()
-        let session = FrozenSmartAccessibilitySession(attributes: backend)
+        let session = AccessibilityModeSession(attributes: backend)
         XCTAssertTrue(session.prepare(1))
         backend.block()
         let finished = DispatchSemaphore(value: 0)

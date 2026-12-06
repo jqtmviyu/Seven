@@ -20,53 +20,24 @@ extension AppDelegate {
             return row
         }
         selectionMenuItem=add(L10n.text("translateSelection"),#selector(selectionTranslate),hotKeyManager)
-        screenshotMenuItem=add(L10n.text("translateScreenshot"),#selector(screenshotTranslate),screenshotHotKeyManager)
         inputMenuItem=add(L10n.text("translateTypedText"),#selector(showPanel),inputHotKeyManager)
         replacementMenuItem=add(L10n.text("translateAndReplace"),#selector(translateAndReplace),replacementHotKeyManager)
         let statusMenu = AppStatusMenu.build(
-            translation: [selectionMenuItem, screenshotMenuItem,
-                add(L10n.text("imageTranslation.action"), #selector(captureImageTranslation), imageTranslationHotKeyManager),
-                inputMenuItem, replacementMenuItem, add(L10n.text("history.title"),#selector(showHistory))],
-            screenshots: [add(L10n.text("screenshot"),#selector(captureScreenshot),regionCaptureHotKeyManager),
-                add(L10n.text("scrollingScreenshot"),#selector(captureLongScreenshot),imageEntryShortcuts.scroll),
-                add(L10n.text("openLocalImage"),#selector(openLocalImage),imageEntryShortcuts.file),
-                add(L10n.text("pinFromClipboard"),#selector(pinFromClipboard),clipboardPinHotKeyManager)],
-            ocr: [add("OCR",#selector(captureOCR),ocrShortcuts.standard),
-                add(L10n.text("clipboardOCR"),#selector(clipboardOCR),ocrShortcuts.clipboard),
-                add(L10n.text("openOCRWindow"),#selector(openOCRWindow),ocrShortcuts.openWindow)],
-            settings: add(L10n.text("settings"),#selector(showSettings)), updater: updater, target: self)
+            translation: [selectionMenuItem, inputMenuItem, replacementMenuItem,
+                add(L10n.text("history.title"),#selector(showHistory))],
+            settings: add(L10n.text("settings"),#selector(showSettings)), target: self)
         statusMenu.delegate = self
         item.menu = statusMenu
     }
 
     internal func setupHotKeys() {
         hotKeyManager.onHotKey = { [weak self] in self?.handleSelectionHotKey() }
-        screenshotHotKeyManager.onHotKey = { [weak self] in self?.startScreenshotTranslation() }
-        imageTranslationHotKeyManager.onHotKey = { [weak self] in self?.captureImageTranslation() }
         replacementHotKeyManager.onHotKey = { [weak self] in self?.translateAndReplace() }
         inputHotKeyManager.onHotKey = { [weak self] in self?.handleInputHotKey() }
-        regionCaptureHotKeyManager.onHotKey = { [weak self] in self?.captureScreenshot() }
-        fullCaptureHotKeyManager.onHotKey = { [weak self] in self?.captureFullScreen() }
-        previousCaptureHotKeyManager.onHotKey = { [weak self] in self?.capturePreviousArea() }
-        pinVisibilityHotKeyManager.onHotKey = { ScreenshotAuxiliaryWindows.togglePins() }
-        closeAllPinsHotKeyManager.onHotKey = {ScreenshotAuxiliaryWindows.closeAllPins()}
-        clipboardPinHotKeyManager.onHotKey = { [weak self] in self?.pinFromClipboard() }
-        imageEntryShortcuts.scroll.onHotKey = { [weak self] in self?.captureLongScreenshot() }
-        imageEntryShortcuts.file.onHotKey = { [weak self] in self?.openLocalImage() }
-        imageEntryShortcuts.clipboard.onHotKey = { [weak self] in self?.openClipboardImage() }
-        ocrShortcuts.clipboard.onHotKey = { [weak self] in self?.clipboardOCR() }
-        ocrShortcuts.file.onHotKey = { [weak self] in self?.openLocalImageOCR() }
-        ocrShortcuts.openWindow.onHotKey = { [weak self] in self?.openOCRWindow() }
-        for mode in OCRMode.allCases {ocrShortcuts.manager(mode).onHotKey={ [weak self] in self?.startOCR(mode)}}
         updateShortcutConflictNames()
         hotKeyManager.start()
-        screenshotHotKeyManager.start()
-        imageTranslationHotKeyManager.start()
         inputHotKeyManager.start()
         replacementHotKeyManager.start()
-        regionCaptureHotKeyManager.start();fullCaptureHotKeyManager.start();previousCaptureHotKeyManager.start()
-        pinVisibilityHotKeyManager.start(); clipboardPinHotKeyManager.start();closeAllPinsHotKeyManager.start()
-        ocrShortcuts.managers.forEach{$0.start()}; imageEntryShortcuts.managers.forEach{$0.start()}
         installPanelKeyboardMonitor()
     }
 
@@ -74,23 +45,7 @@ extension AppDelegate {
         [
             (inputHotKeyManager, .key("translateTypedText")),
             (hotKeyManager, .key("translateSelection")),
-            (screenshotHotKeyManager, .key("translateScreenshot")),
-            (imageTranslationHotKeyManager, .key("imageTranslation.action")),
-            (replacementHotKeyManager, .key("translateAndReplace")),
-            (pinVisibilityHotKeyManager, .key("showOrHideAllPins")),
-            (clipboardPinHotKeyManager, .key("pinFromClipboard")),
-            (regionCaptureHotKeyManager, .key("screenshot")),
-            (fullCaptureHotKeyManager, .key("captureFullScreen")),
-            (previousCaptureHotKeyManager, .key("capture.previousArea")),
-            (closePinHotKeyManager, .key("closePin")),
-            (closeAllPinsHotKeyManager, .key("closeAllPins"))
-        ] + OCRMode.allCases.map { (ocrShortcuts.manager($0), $0.titleMessage) } + [
-            (ocrShortcuts.openWindow, .key("openOCRWindow")),
-            (ocrShortcuts.clipboard, .key("clipboardOCR")),
-            (ocrShortcuts.file, .key("localImageOCR")),
-            (imageEntryShortcuts.scroll, .key("scrollingScreenshot")),
-            (imageEntryShortcuts.file, .key("openLocalImage2")),
-            (imageEntryShortcuts.clipboard, .key("openClipboardImage"))
+            (replacementHotKeyManager, .key("translateAndReplace"))
         ]
     }
 
@@ -120,11 +75,6 @@ extension AppDelegate {
         onboardingWindowController?.refreshInterfaceLanguage()
         (panel?.contentViewController as? AppKitTranslationViewController)?.refreshInterfaceLanguage()
         refreshPanelTitlebarLanguage()
-        frozenScreenshotCapture.refreshInterfaceLanguage()
-        screenshotEditors.forEach { $0.refreshInterfaceLanguage() }
-        scrollCapture?.refreshInterfaceLanguage()
-        ocrWindowController?.refreshInterfaceLanguage()
-        ScreenshotAuxiliaryWindows.refreshPinLanguage()
         inputReplacement.refreshInterfaceLanguage()
         PermissionGuide.shared.refreshInterfaceLanguage()
     }
@@ -155,13 +105,7 @@ extension AppDelegate {
     }
     @objc func quitSeven() { NSApp.terminate(nil) }
     @objc func showSettings() { presentSettings() }
-    func showOCRServiceSettings() { presentSettings(section: .ocrService) }
-    func showImageTranslationServiceSettings() -> NSWindow? {
-        presentSettings(section: .service)
-        return settingsWindowController.window
-    }
     @objc func showAbout() { presentSettings(section: .about) }
-    @objc func checkForSevenUpdates() { updater.installAvailableUpdate() }
 
     private func presentSettings(section: SettingsSection? = nil) {
         inputReplacement.cancel()
@@ -183,7 +127,6 @@ extension AppDelegate {
         }
     }
     func menuWillOpen(_ menu: NSMenu) {
-        AppStatusMenu.refreshUpdateShortcut(in: menu, updater: updater)
         for row in menu.items {
             if let manager=row.representedObject as? HotKeyManager {
                 StatusMenuShortcut.apply(manager.isRegistered ? manager.shortcut:nil,to:row)

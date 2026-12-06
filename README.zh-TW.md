@@ -5,21 +5,20 @@
 <h1 align="center">Seven</h1>
 
 <p align="center">
-  <strong>原生 macOS 選單列效率工具，整合 AI 翻譯、截圖標註與本機 OCR。</strong>
+  <strong>原生 macOS 選單列效率工具，專注 AI 翻譯。</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/crismakes/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/crismakes/Seven?label=Latest%20Release" alt="Latest Release" /></a>
-  <a href="https://github.com/crismakes/Seven/releases"><img src="https://img.shields.io/github/downloads/crismakes/Seven/total?label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases/latest"><img src="https://img.shields.io/github/v/release/jqtmviyu/Seven?label=Latest%20Release" alt="Latest Release" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/releases"><img src="https://img.shields.io/github/downloads/jqtmviyu/Seven/total?label=Downloads" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/macOS_14%2B-Apple_Silicon_%26_Intel-000000?logo=apple&amp;logoColor=white" alt="macOS 14+ (Apple Silicon &amp; Intel)" />
-  <img src="https://img.shields.io/badge/Apple-Notarized-2ea44f" alt="Apple Notarized" />
-  <a href="https://github.com/crismakes/Seven/actions/workflows/ci.yml"><img src="https://github.com/crismakes/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml"><img src="https://github.com/jqtmviyu/Seven/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 
-<h3 align="center"><a href="https://github.com/crismakes/Seven/releases/latest">下載最新版本</a></h3>
+<h3 align="center"><a href="https://github.com/jqtmviyu/Seven/releases/latest">下載最新版本</a></h3>
 
-<p align="center">Apple 簽名與公證 · 內建應用程式自動更新 · MIT 開源</p>
+<p align="center">本機簽名建置 · MIT 開源</p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
@@ -29,8 +28,7 @@
 
 ### 跨 App 翻譯與改寫
 
-- **劃詞、輸入與截圖翻譯** —— 在任意 App 選取文字、呼出輸入浮動視窗，或框選圖片與影片字幕即可翻譯，自動依第一、第二語言切換目標語。
-- **原圖翻譯** —— 直接框選或從截圖工具列發起，將譯文原位回填到圖片中；支援原圖與譯圖切換，以及複製、儲存或繼續編輯。
+- **劃詞與輸入翻譯** —— 在任意 App 選取文字或呼出輸入浮動視窗即可翻譯，自動依第一、第二語言切換目標語。
 - **翻譯並替換** —— 在聊天欄或編輯器選取文字後原地替換為譯文，以母語起草、一鍵送出外語。
 - **多服務、AI 提示詞與歷史收藏** —— 內建 Apple 翻譯、有道、Google 與可下載的離線英漢詞典，支援串接 OpenAI、Claude、Gemini、DeepSeek 等相容介面，支援自訂提示詞、Markdown 排版、朗讀及匯出歷史與收藏。
 
@@ -41,86 +39,35 @@
       <sub><b>劃詞翻譯</b> —— 在任意 App 選取文字，按下快捷鍵即時翻譯</sub>
     </td>
     <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-translate.gif" width="400" alt="截圖翻譯示範" /><br />
-      <sub><b>截圖翻譯</b> —— 框選圖片或字幕中的文字，本機辨識並翻譯</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-image-translation.gif" width="400" alt="原圖翻譯示範" /><br />
-      <sub><b>原圖翻譯</b> —— 框選圖片原地回填譯文，支援原圖／譯圖切換與匯出</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-translate-replace.gif" width="400" alt="翻譯並替換示範" /><br />
-      <sub><b>翻譯並替換</b> —— 在聊天或輸入欄位以母語起草，一鍵原地替換為譯文</sub>
-    </td>
-  </tr>
-</table>
-
-### 截圖、標註與釘圖
-
-- **區域、視窗與智慧選取** —— 凍結螢幕後拖曳選取區域、點選視窗或智慧辨識控制項，支援組合多個視窗、恢復上次選區與複製 HEX 色碼。
-- **無損標註** —— 加入箭頭、形狀、編號標記、文字、馬賽克與聚光燈高亮，支援復原重做、依原始解析度匯出 PNG/JPG 及 macOS 系統分享。 長截圖編輯器支援捲動檢視。
-- **捲動長截圖** —— 向上或向下捲動時即時拼接並預覽，完成後可繼續標註、複製、儲存、釘圖或擷取文字。
-- **懸浮釘圖** —— 將截圖、剪貼簿圖片或純文字固定在其他視窗上方，支援縮放、不透明度調整與原位重新標註。
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-annotate.gif" width="400" alt="截圖標註示範" /><br />
-      <sub><b>截圖與標註</b> —— 自由框選、無損標註並一鍵匯出或複製</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-scrolling-capture.gif" width="400" alt="捲動長截圖示範" /><br />
-      <sub><b>捲動長截圖</b> —— 流暢 60fps 擷取與即時預覽，輕鬆拼接長頁面</sub>
-    </td>
-  </tr>
-</table>
-
-### 本機 OCR 與個人化設定
-
-- **本機 OCR 與智慧排版** —— Apple Vision 離線辨識文字，支援原圖直接選取、智慧分欄排版、靜默複製到剪貼簿，以及透過 Finder、拖放或剪貼簿匯入圖片。 可在 OCR 設定關閉自動辨識 QR Code、自動複製結果或原圖文字選取。
-- **AI 視覺辨識（選用）** —— 初次辨識與靜默 OCR 始終使用本機 Vision；也可在設定中串接視覺模型服務，僅在你主動切換來源或重新辨識時將目前圖片傳送至所選端點。
-- **外觀主題與自訂** —— 自由調整快捷鍵、翻譯與 OCR 服務順序、截圖工具列與六種介面語言；淺色／深色可分別選用內建主題，設定視窗保留 macOS 原生外觀，僅帶主題強調色。
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-ocr.gif" width="400" alt="本機 OCR 擷取文字示範" /><br />
-      <sub><b>本機 OCR</b> —— 框選任意區域擷取文字，支援原圖對照、智慧排版與送譯</sub>
-    </td>
-    <td align="center" width="50%">
       <img src="Docs/assets/demo-settings.gif" width="400" alt="設定與自訂示範" /><br />
-      <sub><b>設定與主題</b> —— 自由調整快捷鍵、翻譯與 OCR 服務、工具列及外觀主題</sub>
+      <sub><b>設定與主題</b> —— 自由調整快捷鍵、翻譯服務及外觀主題</sub>
     </td>
   </tr>
 </table>
+
+### 外觀主題與自訂
+
+- **外觀主題與自訂** —— 自由調整快捷鍵、翻譯服務順序與六種介面語言；淺色／深色可分別選用內建主題，設定視窗保留 macOS 原生外觀，僅帶主題強調色。
 
 ## 下載
 
 支援 **macOS 14.0（Sonoma）以上版本**，相容 Apple 晶片與 Intel Mac。
 
-**使用 Homebrew 安裝：**
+**直接下載安裝檔：**
 
-```sh
-brew install --cask crismakes/tap/seven
-```
-
-**或直接下載安裝檔：**
-
-1. 在 **Assets** 下載並開啟 `.dmg`，或下載並解壓縮 `.zip`。[GitHub 最新版本](https://github.com/crismakes/Seven/releases/latest)
+1. 在 **Assets** 下載並解壓縮 `.zip`。[GitHub 最新版本](https://github.com/jqtmviyu/Seven/releases/latest)
 2. 將 **Seven** 拖曳至 **Applications（應用程式）**，再從應用程式資料夾開啟。
 
-Seven 會自動檢查更新。你也可以在「設定 → 關於」手動檢查，或開啟「自動下載並安裝」。已簽名並公證的版本列於[更新來源](appcast.xml)。
+這些建置使用本機開發簽名，沒有 Apple Developer ID 簽名與公證，首次開啟會被 Gatekeeper 攔截。請在 Finder 中右鍵點擊 **Seven** 並選擇「打開」，或執行 `xattr -dr com.apple.quarantine /Applications/Seven.app`。請前往 [GitHub Releases](https://github.com/jqtmviyu/Seven/releases) 頁面下載新版本。
 
-跨 App 劃詞、「翻譯並替換」與可選的智慧選取需要**輔助使用**權限；截圖、長截圖、截圖翻譯與螢幕 OCR 需要**螢幕錄影**權限。
+跨 App 劃詞與「翻譯並替換」需要**輔助使用**權限。
 
 ## 隱私
 
 - **零遙測** —— Seven 不蒐集任何使用統計資料。
 - **憑證留在本機** —— API Key 依服務實例儲存在本機檔案（目錄權限 `0700`，檔案權限 `0600`），匯出內容與記錄檔均不包含金鑰。
-- **本機 OCR 與按需連線** —— 初次辨識與靜默 OCR 始終由 Apple Vision 於裝置本機完成；僅在你主動選擇遠端 AI 視覺辨識服務或重新辨識時，目前圖片才會傳送至所選端點。使用線上翻譯時，文本會傳送至你所選的服務。若本機語種判斷不確定，所選的線上偵測服務（預設為有道）最多可能收到 500 字元的翻譯輸入，亦可在設定中改為僅使用本機辨識。語音合成預設使用有道，僅在你主動點擊朗讀時發出請求。
-- **技術診斷** —— 正式發行版隱藏診斷介面。開發版記錄檔僅保存技術事件、耗時、像素尺寸等指標，不記錄原文、譯文、剪貼簿或 OCR 內容、影像、視窗標題與憑證。
+- **線上翻譯與本機語種偵測** —— 使用線上翻譯時，文本會傳送至你所選的服務。若本機語種判斷不確定，所選的線上偵測服務（預設為有道）最多可能收到 500 字元的翻譯輸入，亦可在設定中改為僅使用本機辨識。語音合成預設使用有道，僅在你主動點擊朗讀時發出請求。
+- **技術診斷** —— 正式發行版隱藏診斷介面。開發版記錄檔僅保存技術事件、耗時、像素尺寸等指標，不記錄原文、譯文、剪貼簿內容、影像、視窗標題與憑證。
 
 ## 從原始碼建置
 
@@ -130,7 +77,7 @@ Seven 會自動檢查更新。你也可以在「設定 → 關於」手動檢查
 從原始碼建置與封裝需使用 **Xcode 26 或更新版本**。套件宣告的 Swift 工具版本為 5.9，鎖定的 Markdown 相依套件實際需要 **Swift 6.2 或更新版本**（已內含於 Xcode 26）。
 
 ```sh
-git clone https://github.com/crismakes/Seven.git
+git clone https://github.com/jqtmviyu/Seven.git
 cd Seven
 
 swift build
@@ -143,7 +90,7 @@ swift test
 open Seven.app
 ```
 
-SwiftPM 會在首次建置時抓取鎖定的相依套件。封裝腳本優先使用 `SEVEN_SIGN_IDENTITY` 指定的憑證名稱或 SHA-1 指紋，其次搜尋鑰匙圈中的 Developer ID Application，最後回退至本機開發簽名。可加上 `--local-signing` 略過 Developer ID 自動偵測，或使用 `--universal` 同時封裝 Apple 晶片與 Intel 通用版；若需獨立的開發試用包，請執行 `./build-app.sh release --variant dev`。
+SwiftPM 會在首次建置時抓取鎖定的相依套件。封裝腳本優先使用 `SEVEN_SIGN_IDENTITY` 指定的憑證名稱或 SHA-1 指紋，其次搜尋鑰匙圈中的 Developer ID Application，最後回退至本機開發簽名。可加上 `--local-signing` 略過 Developer ID 自動偵測、`--adhoc` 免憑證封裝，或使用 `--universal` 同時封裝 Apple 晶片與 Intel 通用版；若需獨立的開發試用包，請執行 `./build-app.sh release --variant dev`。
 
 詳見[工程規範](AGENTS.md)與[維護者發版指南（簡體中文）](Docs/Release.md)。
 
@@ -151,12 +98,12 @@ SwiftPM 會在首次建置時抓取鎖定的相依套件。封裝腳本優先使
 
 ## 致謝
 
-Seven 的應用程式更新採用 [Sparkle](https://sparkle-project.org/)，原生 Markdown 排版採用 [swift-markdown](https://github.com/swiftlang/swift-markdown)，可選的離線英漢詞典資料來自 [ECDICT](https://github.com/skywind3000/ECDICT)。
+Seven 的原生 Markdown 排版採用 [swift-markdown](https://github.com/swiftlang/swift-markdown)，可選的離線英漢詞典資料來自 [ECDICT](https://github.com/skywind3000/ECDICT)。
 
-產品工作流程亦受到 Bob、Easydict、Snipaste 等優秀 macOS 工具的啟發。
+產品工作流程亦受到 Bob、Easydict 等優秀 macOS 工具的啟發。
 
 社群連結：[LINUX DO](https://linux.do/)。
 
 ## 授權與回饋
 
-Seven 採用 [MIT 授權](LICENSE)開源。歡迎在 [GitHub Issues](https://github.com/crismakes/Seven/issues) 回報問題或提出建議，在 [Discussions](https://github.com/crismakes/Seven/discussions) 分享自訂 AI 提示詞與交流用法；安全或隱私弱點請依 [SECURITY.md](SECURITY.md) 私密回報。
+Seven 採用 [MIT 授權](LICENSE)開源。歡迎在 [GitHub Issues](https://github.com/jqtmviyu/Seven/issues) 回報問題或提出建議，在 [Discussions](https://github.com/jqtmviyu/Seven/discussions) 分享自訂 AI 提示詞與交流用法；安全或隱私弱點請依 [SECURITY.md](SECURITY.md) 私密回報。

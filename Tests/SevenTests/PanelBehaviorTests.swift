@@ -331,10 +331,6 @@ extension PanelBehaviorTests {
         XCTAssertFalse(issueView.isHidden)
         XCTAssertFalse(visibleRetry(in: issueView))
 
-        model.presentScreenshotError(.noText)
-        issueView.applyModel()
-        XCTAssertFalse(issueView.isHidden)
-        XCTAssertFalse(visibleRetry(in: issueView))
         XCTAssertEqual(model.input, "Previous source")
     }
 
@@ -475,7 +471,7 @@ extension PanelBehaviorTests {
 
         panel.orderFront(nil)
         model.pinned = true
-        model.presentScreenshotError(.noText)
+        model.presentSelectionError(.noSelection)
         panel.performClose(nil)
         XCTAssertFalse(panel.isVisible)
         XCTAssertNil(model.issue, "Closing also clears an issue shown with an empty input")
@@ -517,7 +513,7 @@ extension PanelBehaviorTests {
         XCTAssertEqual(model.input, "Selected text")
 
         panel.dismiss()
-        model.prepareScreenshotText("Text from a screenshot", needsReview: true)
+        model.prepareSelectedText("Text from a screenshot")
         panel.orderFront(nil)
         XCTAssertEqual(model.input, "Text from a screenshot")
     }
@@ -632,7 +628,7 @@ extension PanelBehaviorTests {
         }
     }
 
-    func testContentFontSettingAndCommandWheelSyncTranslationAndOCR() throws {
+    func testContentFontSettingAndCommandWheelSyncTranslation() throws {
         let preference = ContentFontSize(defaults: nil)
         let model = try panelModel()
         model.input = "Source text"
@@ -640,15 +636,12 @@ extension PanelBehaviorTests {
         let panel = TranslationPanel(model: model, contentFontSize: preference)
         let controller = AppKitTranslationViewController(model: model, contentFontSize: preference)
         panel.contentViewController = controller
-        let ocr = ScreenshotOCRWindowController(result: .init(text: "Recognized text", averageConfidence: 1),
-                                                defaults: nil, contentFontSize: preference)
-        defer { panel.close(); ocr.close() }
+        defer { panel.close() }
 
-        let views = screenshotDescendants(of: controller.view)
+        let views = viewDescendants(of: controller.view)
         let editor = try XCTUnwrap(views.compactMap { $0 as? NSTextView }.first { $0.string == "Source text" })
         let result = try XCTUnwrap(views.compactMap { $0 as? StreamingResultTextView }
             .first { $0.string == "Translated text" })
-        let ocrPanel = try XCTUnwrap(ocr.window)
         let selection = NSRange(location: 0, length: 6)
         editor.setSelectedRange(selection)
         result.setSelectedRange(selection)
@@ -658,7 +651,6 @@ extension PanelBehaviorTests {
             XCTAssertEqual(editor.font?.pointSize, size, file: file, line: line)
             let font = result.textStorage?.attribute(.font, at: 0, effectiveRange: nil) as? NSFont
             XCTAssertEqual(font?.pointSize, size, file: file, line: line)
-            XCTAssertEqual(ocr.textView.font?.pointSize, size, file: file, line: line)
         }
 
         preference.sliderValue = 13
@@ -673,14 +665,6 @@ extension PanelBehaviorTests {
         try scroll(panel, by: 1)
         assertFontSize(14)
 
-        try scroll(ocrPanel, by: -1, flags: [.maskCommand, .maskShift])
-        assertFontSize(14)
-        try scroll(ocrPanel, by: -5, units: .pixel)
-        assertFontSize(14)
-        try scroll(ocrPanel, by: -7, units: .pixel)
-        assertFontSize(13)
-        try scroll(ocrPanel, by: -1)
-        assertFontSize(13)
         XCTAssertEqual(model.input, "Source text")
         XCTAssertEqual(editor.selectedRange(), selection)
         XCTAssertEqual(result.selectedRange(), selection)

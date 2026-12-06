@@ -9,7 +9,7 @@ final class InputReplacementCoordinator {
     private let capture: @MainActor (pid_t) throws -> any InputReplacementTargeting
     private let makeModel: @MainActor () -> TranslationModel
     private let authorize: @MainActor () -> Void
-    private let makeAccessibilitySession: @MainActor () -> FrozenSmartAccessibilitySession
+    private let makeAccessibilitySession: @MainActor () -> AccessibilityModeSession
     private let monitorFocusInterruption: FocusInterruptionMonitor
     private let trace: (@Sendable (String) -> Void)?
     private let hud: InputReplacementHUD
@@ -19,13 +19,13 @@ final class InputReplacementCoordinator {
     private var timeout: Task<Void, Never>?
     private var preparationTask: Task<Void, Never>?
     private var writeTask: Task<Void, Never>?
-    private var accessibilitySession: FrozenSmartAccessibilitySession?
+    private var accessibilitySession: AccessibilityModeSession?
     private var jobID = UUID()
     private var writing = false
 
     init(capture: @escaping @MainActor (pid_t) throws -> any InputReplacementTargeting = InputReplacementTarget.capture,
          authorize: @escaping @MainActor () -> Void = { PermissionGuide.shared.authorize(.accessibility) },
-         makeAccessibilitySession: @escaping @MainActor () -> FrozenSmartAccessibilitySession = { .init() },
+         makeAccessibilitySession: @escaping @MainActor () -> AccessibilityModeSession = { .init() },
          monitorFocusInterruption: @escaping FocusInterruptionMonitor = { callback in
              InputReplacementCoordinator.monitorInputDuringFocusRecovery(callback)
          },
@@ -103,7 +103,7 @@ final class InputReplacementCoordinator {
             accessibilitySession.requestManualAccessibility(pid, report: trace)
         }
         let requested = await preparation.value
-        let deadline = ContinuousClock.now + .seconds(FrozenSmartAccessibilitySession.warmupTimeout)
+        let deadline = ContinuousClock.now + .seconds(AccessibilityModeSession.warmupTimeout)
         do {
             while true {
                 try Task.checkCancellation()
@@ -112,7 +112,7 @@ final class InputReplacementCoordinator {
                     await reportManualAccessibility(accessibilitySession, pid: pid, outcome: "capture_ready")
                     return target
                 } catch InputReplacementError.focusUnavailable where requested && ContinuousClock.now < deadline {
-                    try await Task.sleep(for: FrozenSmartAccessibilitySession.warmupInterval)
+                    try await Task.sleep(for: AccessibilityModeSession.warmupInterval)
                 }
             }
         } catch InputReplacementError.focusUnavailable {
@@ -121,7 +121,7 @@ final class InputReplacementCoordinator {
         }
     }
 
-    private func reportManualAccessibility(_ session: FrozenSmartAccessibilitySession, pid: pid_t, outcome: String) async {
+    private func reportManualAccessibility(_ session: AccessibilityModeSession, pid: pid_t, outcome: String) async {
         #if DEBUG || SEVEN_DEVELOPMENT
         guard let trace else { return }
         let state = await Task.detached(priority: .utility) { session.manualAccessibilityState(pid) }.value

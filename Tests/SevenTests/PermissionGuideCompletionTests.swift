@@ -15,7 +15,7 @@ final class PermissionGuideCompletionTests: XCTestCase {
     }
 
     func testGuideStopsOnActualGrantEvenWhenSettingsFrameNeverChanges() async {
-        for requested in [PermissionGuide.Permission.accessibility, .screenRecording] {
+        for requested in [PermissionGuide.Permission.accessibility] {
             let tracker = Tracker()
             var granted = false
             let guide = PermissionGuide(tracker: tracker, openPane: { _ in true }, isGranted: {

@@ -10,8 +10,6 @@ extension SettingsView {
                                     explanationHelp: L10n.text("sevenReplacesSelectedTextOrTheEntire"))
                 SettingsShortcutRow(title: L10n.text("translateTypedText"), manager: inputHotKeyManager, allManagers: allHotKeyManagers, isRecording: $recordingInputShortcut)
                 SettingsShortcutRow(title: L10n.text("translateSelection"), manager: hotKeyManager, allManagers: allHotKeyManagers, isRecording: $recordingShortcut)
-                SettingsShortcutRow(title: L10n.text("translateScreenshot"), manager: screenshotHotKeyManager, allManagers: allHotKeyManagers, isRecording: $recordingScreenshotShortcut)
-                SettingsShortcutRow(title: L10n.text("imageTranslation.action"), manager: imageTranslationHotKeyManager, allManagers: allHotKeyManagers, isRecording: $recordingImageTranslationShortcut)
             }
             SettingsGroup(L10n.text("automaticTargetLanguage"), description: L10n.text("whenTheTargetIsSetToChoose")) {
                 SettingsLanguagePickerRow(title: L10n.text("firstLanguage"), model: model, selection: Binding(get: { model.primaryLanguage }, set: model.setPrimaryLanguage))
@@ -22,9 +20,6 @@ extension SettingsView {
                                   titleNote: L10n.text("ifOnDeviceDetectionIsUncertainSeven")) {
                     ForEach(LanguageDetectionMode.allCases) { Text($0.title).tag($0) }
                 }
-            }
-            SettingsGroup(L10n.text("translateScreenshot")) {
-                smartSelectionToggle($translationSmartSelectionEnabled)
             }
             SettingsGroup(L10n.text("favoriteLanguages")) {
                 SettingsCommonLanguages(model: model)

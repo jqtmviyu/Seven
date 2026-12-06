@@ -5,15 +5,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     internal var item: NSStatusItem!
     internal var panel: TranslationPanel?
     internal var selectionMenuItem: NSMenuItem!
-    internal var screenshotMenuItem: NSMenuItem!
     internal private(set) var settingsWindowController: SettingsWindowController!
     internal private(set) var historyWindowController: HistoryWindowController!
     internal var localKeyMonitor: Any?
     internal var selectionTask: Task<Void, Never>?
     internal var selectionGate = OperationGate()
-    internal var screenshotTask: Task<Void, Never>?
-    internal var screenshotGate = OperationGate()
-    internal var screenshotTermination = ScreenshotTerminationCoordinator { NSApp.reply(toApplicationShouldTerminate: $0) }
     /// Whether the panel has a saved position; if so, reopen there instead of following the mouse.
     internal var hasRememberedPanelPosition = false
     internal static let panelFrameName = "SevenTranslationPanelV2"
@@ -22,38 +18,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     private let historyStore = HistoryStore()
     private let dictionaryManager = ECDictionaryManager()
     internal private(set) lazy var model = TranslationModel(logger: logger, history: historyStore)
-    internal let hotKeyManager = HotKeyManager()
-    internal let screenshotHotKeyManager = HotKeyManager(
-        storageKey: "screenshotHotKey.v1",
-        defaultShortcut: .screenshotDefault,
-        identifierID: 2,
-        actionLabel: "截图翻译"
-    )
-    internal let imageTranslationHotKeyManager = HotKeyManager(
-        storageKey: "imageTranslation.hotKey.v1", identifierID: 20, actionLabel: "原图翻译", allowsUnset: true
-    )
-    internal let regionCaptureHotKeyManager = HotKeyManager.regionCapture()
-    internal let fullCaptureHotKeyManager = HotKeyManager(storageKey:"fullCaptureHotKey.v1",identifierID:8,actionLabel:"全屏截图",allowsUnset:true)
-    internal let previousCaptureHotKeyManager = HotKeyManager(storageKey:"previousCaptureHotKey.v1",identifierID:9,actionLabel:"截图上次区域",allowsUnset:true)
-    internal let pinVisibilityHotKeyManager = HotKeyManager(storageKey: "pinVisibilityHotKey.v1", identifierID: 5, actionLabel: "隐藏／显示钉图", allowsUnset: true)
-    internal let clipboardPinHotKeyManager = HotKeyManager(storageKey: "clipboardPinHotKey.v1", identifierID: 6, actionLabel: "从剪贴板钉图", allowsUnset: true)
-    internal let imageEntryShortcuts=ImageEntryShortcuts()
-    internal var imageEntriesReady=false
-    internal var pendingImageURLs:[URL]=[]
-    internal let ocrShortcuts=OCRShortcuts()
-    internal let ocrCoordinator=OCRCoordinator()
-    internal var ocrWindowController: ScreenshotOCRWindowController?
-    internal let closePinHotKeyManager=ScreenshotPinShortcuts.closeCurrent()
-    internal let closeAllPinsHotKeyManager=ScreenshotPinShortcuts.closeAll()
+    // Clearing with ⌫ must persist across launches, so every translation shortcut opts into the unset state.
+    internal let hotKeyManager = HotKeyManager(defaultShortcut: .selectionDefault, allowsUnset: true)
     internal let inputHotKeyManager = HotKeyManager(
         storageKey: "inputHotKey.v1",
         defaultShortcut: .inputDefault,
         identifierID: 3,
-        actionLabel: "输入翻译"
+        actionLabel: "输入翻译",
+        allowsUnset: true
     )
     internal let replacementHotKeyManager = HotKeyManager(
         storageKey: "replacementHotKey.v1", defaultShortcut: .replacementDefault,
-        identifierID: 4, actionLabel: "翻译并替换"
+        identifierID: 4, actionLabel: "翻译并替换", allowsUnset: true
     )
     internal private(set) lazy var inputReplacement: InputReplacementCoordinator = {
         #if DEBUG || SEVEN_DEVELOPMENT
@@ -68,13 +44,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     internal var replacementMenuItem: NSMenuItem!
     internal var inputMenuItem: NSMenuItem!
     internal let selectionReader = SelectionReader()
-    internal let frozenScreenshotCapture = FrozenScreenshotCaptureCoordinator()
-    internal var scrollCapture: ScreenshotScrollWindowController?
-    internal var screenshotEditors: [ScreenshotEditorWindowController] = []
-    internal let textRecognizer: TextRecognizing = VisionTextRecognizer()
     private let launchAtLogin = LaunchAtLoginController()
     private let onboarding: OnboardingFlow?
-    internal private(set) lazy var updater = AppUpdater.makeForCurrentApp(defaults: .standard)
     internal private(set) var onboardingWindowController: OnboardingWindowController?
 
     init(onboarding: OnboardingFlow? = nil) {
@@ -97,37 +68,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         Task { await logger.record(.info, "app_launched", metadata: [
             "version": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "development"
         ]) }
-        let shouldShowOnboarding = onboarding?.shouldShow(hasPendingImages: !pendingImageURLs.isEmpty) == true
-        imageEntriesReady = true
-        if !pendingImageURLs.isEmpty {
-            let urls = pendingImageURLs; pendingImageURLs.removeAll()
-            openImageFiles(urls)
-        } else if shouldShowOnboarding {
-            showOnboarding()
-        }
+        let shouldShowOnboarding = onboarding?.shouldShow() == true
+        if shouldShowOnboarding { showOnboarding() }
     }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        screenshotTermination.requestTermination {
-            cancelScreenshotWork()
-            inputReplacement.terminate()
-        }
+        cancelSelectionWork()
+        inputReplacement.terminate()
+        return .terminateNow
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        ScreenshotPasteboard.finishOwnedCopy()
         model.cancel()
         cancelSelectionWork()
-        cancelScreenshotWork()
-        imageEntryShortcuts.managers.forEach { $0.stop() }
-        ocrWindowController?.close()
         hotKeyManager.stop()
-        screenshotHotKeyManager.stop()
-        imageTranslationHotKeyManager.stop()
         inputHotKeyManager.stop()
-        regionCaptureHotKeyManager.stop();fullCaptureHotKeyManager.stop();previousCaptureHotKeyManager.stop()
         replacementHotKeyManager.stop()
-        pinVisibilityHotKeyManager.stop(); clipboardPinHotKeyManager.stop();closeAllPinsHotKeyManager.stop();ocrShortcuts.managers.forEach{$0.stop()}
-        ScreenshotAuxiliaryWindows.closeAllPins()
         inputReplacement.terminate()
         if let localKeyMonitor { NSEvent.removeMonitor(localKeyMonitor) }
         localKeyMonitor = nil
@@ -139,17 +94,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
             inputHotKeyManager: inputHotKeyManager,
             replacementHotKeyManager: replacementHotKeyManager,
             hotKeyManager: hotKeyManager,
-            screenshotHotKeyManager: screenshotHotKeyManager,
-            imageTranslationHotKeyManager: imageTranslationHotKeyManager,
-            pinVisibilityHotKeyManager: pinVisibilityHotKeyManager, clipboardPinHotKeyManager: clipboardPinHotKeyManager,
-            ocrShortcuts:ocrShortcuts, imageEntryShortcuts:imageEntryShortcuts,
-            closePinHotKeyManager:closePinHotKeyManager,closeAllPinsHotKeyManager:closeAllPinsHotKeyManager,
-            regionCaptureHotKeyManager:regionCaptureHotKeyManager,fullCaptureHotKeyManager:fullCaptureHotKeyManager,previousCaptureHotKeyManager:previousCaptureHotKeyManager,
             launchAtLogin: launchAtLogin,
             history: historyStore,
             dictionaryManager: dictionaryManager,
-            diagnostics: logger,
-            updater: updater
+            diagnostics: logger
         )
         historyWindowController = HistoryWindowController(store: historyStore, speech: model.speech)
     }
@@ -174,7 +122,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         model.onHide = { [weak self] in self?.panel?.dismiss() }
         model.onOpenSettings = { [weak self] in self?.showSettings() }
         model.onOpenHistory = { [weak self] in self?.showHistory() }
-        model.onStartScreenshot = { [weak self] in self?.startScreenshotTranslation() }
     }
 
 }

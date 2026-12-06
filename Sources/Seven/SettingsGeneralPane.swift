@@ -40,9 +40,6 @@ extension SettingsView {
                 SettingsPermissionRow(title: L10n.text("accessibility"), granted: SelectionReader.isAccessibilityTrusted) {
                     PermissionGuide.shared.authorize(.accessibility)
                 }
-                SettingsPermissionRow(title: L10n.text("screenRecording"), granted: screenCaptureTrusted) {
-                    PermissionGuide.shared.authorize(.screenRecording)
-                }
             }
         }
     }

@@ -16,21 +16,13 @@ final class PermissionSettingsNavigatorTests: XCTestCase {
     func testFailedLaunchDoesNotShowSuccessfulGuidance() async throws {
         let workspace = RecordingSettingsWorkspace()
         workspace.launchFails = true
-        let url = try XCTUnwrap(PermissionGuide.Permission.screenRecording.settingsURL)
+        let url = try XCTUnwrap(PermissionGuide.Permission.accessibility.settingsURL)
         let opened = await PermissionSettingsNavigator(workspace: workspace).open(url)
 
         XCTAssertFalse(opened)
         XCTAssertEqual(workspace.events, ["launch"])
     }
 
-    func testScreenRecordingPaneIsOpenedAfterLaunch() async throws {
-        let workspace = RecordingSettingsWorkspace()
-        let url = try XCTUnwrap(PermissionGuide.Permission.screenRecording.settingsURL)
-        let opened = await PermissionSettingsNavigator(workspace: workspace).open(url)
-
-        XCTAssertTrue(opened)
-        XCTAssertEqual(workspace.events, ["launch", "pane:Privacy_ScreenCapture", "activate"])
-    }
 }
 
 @MainActor

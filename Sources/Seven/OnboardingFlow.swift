@@ -10,7 +10,7 @@ struct OnboardingFlow {
     }
 
     enum Reaction: String, CaseIterable {
-        case accessibility, screenRecording, login
+        case accessibility, login
         fileprivate var key: String { "onboarding.awaiting." + rawValue }
     }
 
@@ -23,11 +23,10 @@ struct OnboardingFlow {
     }
 
     /// Consume the persisted request only after the window is visible and system confirmation succeeds, allowing restarts during authorization.
-    func nextReaction(accessibility: Bool, screenRecording: Bool, login: LaunchAtLoginState) -> Reaction? {
+    func nextReaction(accessibility: Bool, login: LaunchAtLoginState) -> Reaction? {
         for reaction in Reaction.allCases where defaults.bool(forKey: reaction.key) {
             let ready = switch reaction {
             case .accessibility: accessibility
-            case .screenRecording: screenRecording
             case .login: login == .enabled
             }
             if ready {
@@ -52,20 +51,20 @@ struct OnboardingFlow {
         hadExistingUsage = stored == nil && hasExistingUsage()
     }
 
-    func shouldShow(hasPendingImages: Bool) -> Bool {
+    func shouldShow() -> Bool {
         switch status {
         case .completed:
             return false
         case .pending:
-            return !hasPendingImages
+            return true
         case nil:
             if hadExistingUsage {
-                if !hasPendingImages { save(.completed) }
+                save(.completed)
                 return false
             }
-            // Setup and image processing write app preferences, so subsequent launches should continue honoring the pending state.
+            // Setup writes app preferences, so subsequent launches should continue honoring the pending state.
             save(.pending)
-            return !hasPendingImages
+            return true
         }
     }
 
@@ -90,7 +89,6 @@ struct OnboardingFlow {
             "serviceInstances.v2", "serviceConfiguration.v1", "configured",
             "appleTranslationEnabled", "ecdictEnabled", "youdaoEnabled", "googleEnabled", "customServiceEnabled",
             "selectionHotKey.v1", "screenshotHotKey.v1", "inputHotKey.v1", "replacementHotKey.v1",
-            HotKeyManager.regionCaptureStorageKey, OCRShortcuts.captureStorageKey,
             "primaryLanguage", "secondaryLanguage", "sourceLanguage.v1", "targetLanguage.v1",
             "historyEnabled", HistoryStore.retentionKey, "pinned", PanelPlacementMode.storageKey,
             InterfaceLanguage.preferenceKey, AppearanceMode.storageKey, ThemeManager.lightThemeKey, ThemeManager.darkThemeKey,

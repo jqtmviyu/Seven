@@ -1764,32 +1764,6 @@ struct SettingsServiceEmptyState: View {
     }
 }
 
-/// Keeps the About pane summary separate from action cards, with app icon, version, and copyright centered uniformly.
-struct SettingsAboutSummary: View {
-    @ObservedObject private var interfaceLanguage = InterfaceLanguageState.shared
-    static var version: String {
-        let release = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? L10n.text("developmentBuild")
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? L10n.text("developmentBuild")
-        return "\(release) (\(build))"
-    }
-    var body: some View {
-        VStack(spacing: Design.Space.m) {
-            Image(nsImage: NSImage(named: "SevenLogo") ?? NSImage(named: "AppIcon") ?? NSApplication.shared.applicationIconImage)
-                .resizable().scaledToFit()
-                .frame(width: Design.Settings.aboutIconSize, height: Design.Settings.aboutIconSize)
-                .accessibilityLabel(L10n.text("sevenAppIcon"))
-            Text("Seven").font(Design.Text.sectionTitle.font)
-            Text(L10n.format("version", String(describing: Self.version))).font(Design.Settings.rowFont)
-            Text(L10n.text("copyright2026CrisSunAllRightsReserved"))
-                .font(Design.Text.note.font).foregroundStyle(ThemeStyle.inkSecondary)
-        }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .padding(.top, Design.Space.s)
-        .padding(.bottom, Design.Space.l)
-    }
-}
-
 struct SettingsFolderRow:View {
     @ObservedObject private var interfaceLanguage = InterfaceLanguageState.shared
     let path:String
@@ -1799,68 +1773,5 @@ struct SettingsFolderRow:View {
             Text(path).font(Design.Text.note.font).foregroundStyle(ThemeStyle.inkSecondary).lineLimit(1).truncationMode(.middle).help(path)
             Button(L10n.text("choose"),action:choose)
         }
-    }
-}
-private struct SettingsToolbarIcon:View {
-    let action:ScreenshotToolbarAction
-    var body:some View {
-        Group {
-            if let image=action == .drag ? NSImage(named:NSImage.Name(action.symbol)):Design.Icon.symbol(action.symbol) {
-                Image(nsImage: image).renderingMode(.template).resizable().scaledToFit()
-            }
-        }.frame(width:Design.Icon.action,height:Design.Icon.action).foregroundStyle(ThemeStyle.ink)
-    }
-}
-struct SettingsToolbarRow:View {
-    @Environment(\.theme) private var theme
-    @ObservedObject private var interfaceLanguage = InterfaceLanguageState.shared
-    let action:ScreenshotToolbarAction
-    @ObservedObject var preferences:ScreenshotToolbarPreferences
-    let allManagers:[HotKeyManager]
-    @Binding var recordingAction:ScreenshotToolbarAction?
-    private var presented:Binding<Bool> {Binding(get:{recordingAction==action},set:{if !$0 {recordingAction=nil}})}
-    var body:some View {
-        HStack(spacing:Design.Space.m) {
-            SettingsToolbarIcon(action:action)
-            VStack(alignment:.leading,spacing:Design.Space.xs) {
-                Text(action.title).font(Design.Settings.rowFont)
-                if action == .edit {SettingsNote(text:L10n.text("usedForPinnedImagesAndScrollingScreenshots"))}
-            }
-            Spacer()
-                Toggle(L10n.text("show2"),isOn:Binding(get:{preferences.item(action).visible},set:{preferences.setVisible($0,for:action)}))
-                    .toggleStyle(.checkbox)
-                    .tint(theme.usesNativeAccent ? nil : theme.swiftUI.switchFill)
-                    .frame(width:Design.Settings.toolbarVisibilityWidth)
-                    .accessibilityLabel(L10n.format("show3", String(describing: action.title)))
-            HStack(spacing:Design.Space.s) {
-                if action.acceptsKey {
-                    SettingsShortcutButton(keys:[preferences.hint(action)],title:action.title) {
-                        recordingAction = action
-                    }
-                        .popover(isPresented:presented,arrowEdge:.bottom) {ShortcutCaptureView(action:action.title,target:.tool(action,preferences),allManagers:allManagers)}
-                } else if let labels=action.fixedKeyLabels {KeycapRow(keys:labels,style:.fixed)}
-                else {Text(action == .drag ? L10n.text("dragWithMouse"):"—").font(Design.Text.note.font).foregroundStyle(ThemeStyle.inkSecondary)}
-            }.frame(width:Design.Settings.toolbarKeyWidth,alignment:.trailing)
-        }
-    }
-}
-struct SettingsShadowColorRow:View {
-    let title:String
-    @Binding var hex:String
-    var body:some View {
-        HStack {
-            Text(title);Spacer()
-            SettingsColorSelection(hex:$hex).frame(width:Design.ScreenshotEditor.toolbarControlHeight,height:Design.ScreenshotEditor.toolbarControlHeight).accessibilityLabel(title)
-        }
-    }
-}
-
-private struct SettingsColorSelection:NSViewRepresentable {
-    @Binding var hex:String
-    func makeNSView(context:Context)->ColorSelectionWell {ColorSelectionWell(frame:.zero)}
-    func updateNSView(_ view:ColorSelectionWell,context:Context) {
-        view.onColorChange=nil
-        view.color=Design.ScreenshotShadow.color(rgb:ScreenshotShadowPreferences.rgb(hex),alpha:1)
-        view.onColorChange={color in hex=ScreenshotShadowPreferences.hex(color)}
     }
 }

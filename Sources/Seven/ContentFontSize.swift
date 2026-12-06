@@ -6,7 +6,6 @@ final class ContentFontSize: ObservableObject {
     static let shared = ContentFontSize(defaults: .standard)
     static let range: ClosedRange<Double> = 13...18
     static let preferenceKey = "contentFontSize.v1"
-    private static let legacyOCRKey = "ocr.fontSize.v1"
 
     private let defaults: UserDefaults?
     @Published private(set) var points: Double
@@ -14,8 +13,7 @@ final class ContentFontSize: ObservableObject {
     init(defaults: UserDefaults?) {
         self.defaults = defaults
         let saved = defaults?.object(forKey: Self.preferenceKey) as? NSNumber
-        let legacy = defaults?.object(forKey: Self.legacyOCRKey) as? NSNumber
-        points = Self.clamped(saved?.doubleValue ?? legacy?.doubleValue)
+        points = Self.clamped(saved?.doubleValue)
     }
 
     var sliderValue: Double {

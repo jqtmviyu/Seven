@@ -26,7 +26,7 @@ final class SettingsServiceCheckboxTests: XCTestCase {
         host.layoutSubtreeIfNeeded()
         XCTAssertFalse(window.isKeyWindow)
 
-        let table = try XCTUnwrap(screenshotDescendants(of: host).compactMap { $0 as? NSTableView }.first)
+        let table = try XCTUnwrap(viewDescendants(of: host).compactMap { $0 as? NSTableView }.first)
         let active = try checkbox(in: table, row: 0)
         let locked = try checkbox(in: table, row: 1)
         let swatch = try bitmap(size: NSSize(width: 1, height: 1)) { rect in

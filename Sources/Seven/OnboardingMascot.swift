@@ -176,7 +176,7 @@ final class OnboardingMascotView: NSView {
         }
         switch next.reaction {
         case .login: portrait.blink()
-        case .accessibility, .screenRecording:
+        case .accessibility:
             portrait.look(toward: next.direction, animated: true)
             portrait.nod()
         }

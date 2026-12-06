@@ -13,7 +13,7 @@ private struct ReplacementDictionary: DictionaryServing {
     func lookup(_ text: String) async throws -> DictionaryEntry? { nil }
 }
 
-private struct ReplacementAccessibilityStub: FrozenSmartAccessibilityAttributes {
+private struct ReplacementAccessibilityStub: AccessibilityModeAttributes {
     private struct State: Sendable {
         var enabled: Bool
         var writes: [Bool] = []
@@ -26,7 +26,7 @@ private struct ReplacementAccessibilityStub: FrozenSmartAccessibilityAttributes 
         state = OSAllocatedUnfairLock(initialState: State(enabled: enabled))
     }
 
-    func read(_ attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> Bool? {
+    func read(_ attribute: AccessibilityModeAttribute, in pid: pid_t) -> Bool? {
         guard attribute == .manual else { return nil }
         return state.withLock {
             $0.reads += 1
@@ -34,7 +34,7 @@ private struct ReplacementAccessibilityStub: FrozenSmartAccessibilityAttributes 
         }
     }
 
-    func set(_ value: Bool, for attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> AXError {
+    func set(_ value: Bool, for attribute: AccessibilityModeAttribute, in pid: pid_t) -> AXError {
         guard attribute == .manual else { return .attributeUnsupported }
         state.withLock {
             $0.enabled = value
@@ -239,8 +239,8 @@ final class InputReplacementTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
         let target = try ReplacementTargetStub()
         let backend = ReplacementAccessibilityStub()
-        let restorations = FrozenSmartAccessibilityRestorations()
-        let session = FrozenSmartAccessibilitySession(attributes: backend, restorations: restorations)
+        let restorations = AccessibilityModeRestorations()
+        let session = AccessibilityModeSession(attributes: backend, restorations: restorations)
         let trace = OSAllocatedUnfairLock(initialState: [String]())
         var attempts = 0
         let coordinator = InputReplacementCoordinator(capture: { _ in
@@ -269,7 +269,7 @@ final class InputReplacementTests: XCTestCase {
         let (model, defaults, suite) = try fixtures(service: ReplacementService())
         defer { defaults.removePersistentDomain(forName: suite) }
         let backend = ReplacementAccessibilityStub(enabled: true)
-        let session = FrozenSmartAccessibilitySession(attributes: backend, restorations: .init())
+        let session = AccessibilityModeSession(attributes: backend, restorations: .init())
         var attempts = 0
         let coordinator = InputReplacementCoordinator(capture: { _ in
             attempts += 1
@@ -304,8 +304,8 @@ final class InputReplacementTests: XCTestCase {
         let (model, defaults, suite) = try fixtures(service: ReplacementService())
         defer { defaults.removePersistentDomain(forName: suite) }
         let backend = ReplacementAccessibilityStub()
-        let restorations = FrozenSmartAccessibilityRestorations()
-        let session = FrozenSmartAccessibilitySession(attributes: backend, restorations: restorations)
+        let restorations = AccessibilityModeRestorations()
+        let session = AccessibilityModeSession(attributes: backend, restorations: restorations)
         let target = try ReplacementTargetStub()
         let coordinator = InputReplacementCoordinator(capture: { _ in
             guard backend.enabled else { throw InputReplacementError.focusUnavailable }
@@ -333,7 +333,7 @@ final class InputReplacementTests: XCTestCase {
     func testInputDuringFocusWarmupCancelsTheReplacement() async throws {
         let (model, defaults, suite) = try fixtures(service: ReplacementService())
         defer { defaults.removePersistentDomain(forName: suite) }
-        let session = FrozenSmartAccessibilitySession(attributes: ReplacementAccessibilityStub(), restorations: .init())
+        let session = AccessibilityModeSession(attributes: ReplacementAccessibilityStub(), restorations: .init())
         var interruption: (@MainActor () -> Void)?
         var didStopMonitoring = false
         var requests = 0
@@ -474,7 +474,7 @@ final class InputReplacementTests: XCTestCase {
         XCTAssertFalse(panel.isKeyWindow)
         let origin = panel.frame.origin
         let root = try XCTUnwrap(panel.contentView)
-        let button = try XCTUnwrap(screenshotDescendants(of: root).compactMap { $0 as? NSButton }
+        let button = try XCTUnwrap(viewDescendants(of: root).compactMap { $0 as? NSButton }
             .first { $0.action == NSSelectorFromString("dismiss") })
         button.performClick(nil)
         XCTAssertTrue(cancelled)
@@ -485,7 +485,7 @@ final class InputReplacementTests: XCTestCase {
         let failureDetail: LocalizedMessage = "前台应用已变化，已停止替换。"
         hud.showFailure(failureMessage, detail: failureDetail)
         XCTAssertTrue(panel.isVisible)
-        let messageField = try XCTUnwrap(screenshotDescendants(of: root).compactMap { $0 as? NSTextField }
+        let messageField = try XCTUnwrap(viewDescendants(of: root).compactMap { $0 as? NSTextField }
             .first { $0.accessibilityHelp() == failureDetail.text })
         XCTAssertEqual(messageField.stringValue, failureMessage.text)
         XCTAssertEqual(root.toolTip, failureDetail.text)

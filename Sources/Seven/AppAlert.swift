@@ -15,7 +15,6 @@ enum AppAlert {
     ) {
         let alert = NSAlert()
         let (title, settingsButton) = switch permission {
-        case .screenRecording: ("sevenNeedsScreenRecordingPermissionToCapture", "openScreenRecordingSettings")
         case .accessibility: ("accessibilityPermissionRequired", "openAccessibilitySettings")
         }
         alert.messageText = L10n.text(title)

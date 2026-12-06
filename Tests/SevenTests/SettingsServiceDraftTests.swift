@@ -281,19 +281,11 @@ extension SettingsServiceDraftTests {
         let hotKey = HotKeyManager(defaults: nil, scope: .local)
         let defaults = try XCTUnwrap(isolatedDefaults())
         return SettingsWindowController(model: model, inputHotKeyManager: hotKey, replacementHotKeyManager: hotKey,
-            hotKeyManager: hotKey, screenshotHotKeyManager: hotKey, imageTranslationHotKeyManager: hotKey, pinVisibilityHotKeyManager: hotKey,
-            clipboardPinHotKeyManager: hotKey, ocrShortcuts: OCRShortcuts(defaults: nil),
-            imageEntryShortcuts: ImageEntryShortcuts(defaults: nil), closePinHotKeyManager: hotKey,
-            closeAllPinsHotKeyManager: hotKey, regionCaptureHotKeyManager: hotKey, fullCaptureHotKeyManager: hotKey,
-            previousCaptureHotKeyManager: hotKey,
+            hotKeyManager: hotKey,
             launchAtLogin: LaunchAtLoginController(service: DraftLoginService(), logger: NoopDiagnosticLogger()),
             history: HistoryStore(fileURL: directory.appendingPathComponent("history.json"), defaults: defaults),
             dictionaryManager: ECDictionaryManager(databaseURL: directory.appendingPathComponent("dictionary.db")),
-            diagnostics: NoopDiagnosticLogger(),
-            updater: AppUpdater(defaults: defaults, configuration: .init(bundleIdentifier: nil,
-                isDevelopmentBuild: true, version: nil, feed: nil, publicKey: nil)) {
-                    preconditionFailure("Development builds must not create an update backend")
-                })
+            diagnostics: NoopDiagnosticLogger())
     }
 
     func testSettingsWindowLoadsCurrentModelLazilyAndReusesItsContent() throws {

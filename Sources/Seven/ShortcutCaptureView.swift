@@ -19,14 +19,11 @@ enum ShortcutCaptureAttempt:Equatable {
 /// Both recording modes share presentation and event monitoring, differing only in validation and save policies.
 @MainActor enum ShortcutCaptureTarget {
     case combination(HotKeyManager)
-    case tool(ScreenshotToolbarAction,ScreenshotToolbarPreferences)
     var currentKeys:[String] {
         switch self {
         case .combination(let manager):return manager.isEnabled ? manager.shortcut.keyLabels:[]
-        case .tool(let action,let preferences):return [preferences.hint(action)]
         }
     }
-    var isCombination:Bool {if case .combination=self {return true};return false}
 
     var canClear: Bool {
         guard case .combination(let manager) = self else { return false }
@@ -34,42 +31,26 @@ enum ShortcutCaptureAttempt:Equatable {
     }
 
     var canRestore: Bool {
-        switch self {
-        case .combination(let manager):
-            guard let shortcut = manager.defaultShortcutForDisplay else { return false }
-            return !manager.isEnabled || manager.shortcut != shortcut
-        case .tool(let action, let preferences):
-            return action.acceptsKey && preferences.item(action).key != action.defaultKey
-        }
+        guard case .combination(let manager) = self else { return false }
+        guard let shortcut = manager.defaultShortcutForDisplay else { return false }
+        return !manager.isEnabled || manager.shortcut != shortcut
     }
 
     func restore() -> ShortcutCaptureAttempt {
-        switch self {
-        case .combination(let manager):
-            if let issue = manager.reset() { return .failed(issue.text) }
-        case .tool(let action, let preferences):
-            guard preferences.resetKey(action) else {
-                return .failed(L10n.text("anotherActionUsesTheDefaultKeyChange"))
-            }
-        }
+        guard case .combination(let manager) = self else { return .failed("") }
+        if let issue = manager.reset() { return .failed(issue.text) }
         return .saved(currentKeys)
     }
 
     func record(_ event:NSEvent)->ShortcutCaptureAttempt {
-        switch self {
-        case .combination(let manager):
-            if event.keyCode == UInt16(kVK_Delete), canClear,
-               event.modifierFlags.intersection([.command, .option, .control, .shift, .function]).isEmpty {
-                manager.clear()
-                return .cleared
-            }
-            guard let shortcut=KeyboardShortcut(event:event) else{return .failed(L10n.text("includeOrAndTryADifferentShortcut"))}
-            return manager.update(shortcut) ? .saved(shortcut.keyLabels):.failed(manager.statusMessage)
-        case .tool(let action,let preferences):
-            if let problem=preferences.recordingProblem(event,for:action) {return .failed(problem)}
-            guard let key=event.charactersIgnoringModifiers?.lowercased(),preferences.setKey(key,for:action) else{return .failed(L10n.text("couldNotSaveThisShortcutTryAgain"))}
-            return .saved([key.uppercased()])
+        guard case .combination(let manager) = self else { return .failed("") }
+        if event.keyCode == UInt16(kVK_Delete), canClear,
+           event.modifierFlags.intersection([.command, .option, .control, .shift, .function]).isEmpty {
+            manager.clear()
+            return .cleared
         }
+        guard let shortcut=KeyboardShortcut(event:event) else{return .failed(L10n.text("includeOrAndTryADifferentShortcut"))}
+        return manager.update(shortcut) ? .saved(shortcut.keyLabels):.failed(manager.statusMessage)
     }
 }
 
@@ -183,7 +164,7 @@ struct ShortcutCaptureView: View {
         case nil:
             return showsInterceptedHint
                 ? L10n.text("anotherAppInterceptedThatShortcutTryA")
-                : (target.isCombination ? L10n.text("pressAShortcutContainingOr"):L10n.text("press09OrAZOr"))
+                : L10n.text("pressAShortcutContainingOr")
         }
     }
 
@@ -242,7 +223,7 @@ struct ShortcutCaptureView: View {
             if flags.intersection([.command, .option, .control]).isEmpty {
                 interceptWatch?.cancel()
                 interceptWatch = nil
-            } else if target.isCombination,interceptWatch == nil {
+            } else if interceptWatch == nil {
                 interceptWatch = Task { @MainActor in await watchForInterceptedKey() }
             }
             return event

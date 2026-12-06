@@ -117,7 +117,6 @@ extension AppDelegate {
     func windowShouldClose(_ sender: NSWindow) -> Bool {
         model.cancel()
         cancelSelectionWork()
-        cancelScreenshotWork()
         return true
     }
 

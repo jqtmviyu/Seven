@@ -20,10 +20,9 @@ final class RepositoryPolicyLintTests: XCTestCase {
     }
 
     func testRemovedLegacyTypesStayDeleted() throws {
-        // The SwiftUI panel and the old capture coordinator were replaced by the AppKit panel and
-        // FrozenScreenshotCaptureCoordinator; reintroducing them splits ownership of the same windows.
+        // The SwiftUI panel was replaced by the AppKit panel; reintroducing it splits ownership of the same window.
         let pattern = try NSRegularExpression(
-            pattern: #"\b(?:struct|class|enum|actor|typealias)\s+(?:TranslationView|ScreenshotCaptureCoordinator)\b"#)
+            pattern: #"\b(?:struct|class|enum|actor|typealias)\s+TranslationView\b"#)
         for file in try Self.swiftFiles(in: ["Sources"]) {
             for line in Self.lines(matching: pattern, in: try Self.layers(file).code) {
                 XCTFail("\(Self.relative(file)):\(line) reintroduces a deleted legacy type")
