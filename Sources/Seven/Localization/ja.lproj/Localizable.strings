@@ -240,7 +240,7 @@
 "followPointer" = "ポインタに追従";
 "followSystem" = "システムに合わせる";
 "contentFontSize" = "本文の文字サイズ";
-"contentFontSizeDescription" = "翻訳ウインドウまたは OCR ウインドウで ⌘ を押しながらスクロールすると、文字サイズを調整できます。";
+"contentFontSizeDescription" = "翻訳ウインドウで ⌘ を押しながらスクロールすると、文字サイズを調整できます。";
 "maximumInputHeightDescription" = "文字サイズを変えると、行数の目安も自動で変わります。";
 "pointSizeValue" = "%1$@ pt";
 "fontSize" = "フォントサイズ";

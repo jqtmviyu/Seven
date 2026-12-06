@@ -5,7 +5,7 @@
 <h1 align="center">Seven</h1>
 
 <p align="center">
-  <strong>A native macOS menu bar utility for AI translation, screenshot annotation, and on-device OCR.</strong>
+  <strong>A native macOS menu bar utility for AI translation.</strong>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 <h3 align="center"><a href="https://github.com/crismakes/Seven/releases/latest">Download Latest Release</a></h3>
 
-<p align="center">Signed &amp; Notarized by Apple · Auto-updates built in · Open source (MIT)</p>
+<p align="center">Signed &amp; Notarized by Apple · Open source (MIT)</p>
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
@@ -29,8 +29,7 @@
 
 ### Translate and rewrite across apps
 
-- **Selection, input, and screenshot translation** — Highlight text in any app, open the input panel, or capture text from images and subtitles, with automatic switching between your two preferred languages.
-- **Translate in place** — Select a region directly or start from the screenshot toolbar to overlay translations back onto the image; switch between original and translated views, then copy, save, or keep editing.
+- **Selection and input translation** — Highlight text in any app or open the input panel, with automatic switching between your two preferred languages.
 - **Translate & Replace** — Select text in a chat or editor field and replace it in place, so you can draft in your native language and send in another.
 - **Multiple services, AI prompts, and history** — Built-in Apple Translation, Youdao, Google, and a downloadable offline English–Chinese dictionary, plus OpenAI, Claude, Gemini, DeepSeek, or compatible endpoints with custom prompts, Markdown rendering, read-aloud, and JSON/Markdown export.
 
@@ -41,86 +40,35 @@
       <sub><b>Selection translation</b> — highlight text in any app and translate instantly</sub>
     </td>
     <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-translate.gif" width="400" alt="Screenshot translation demo" /><br />
-      <sub><b>Screenshot translation</b> — capture text from images or subtitles on your Mac</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-image-translation.gif" width="400" alt="Translate in place demo" /><br />
-      <sub><b>Translate in place</b> — overlay translations onto images, compare, and export</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-translate-replace.gif" width="400" alt="Translate and replace demo" /><br />
-      <sub><b>Translate &amp; Replace</b> — draft in your native language and replace it in place</sub>
-    </td>
-  </tr>
-</table>
-
-### Capture, annotate, and pin
-
-- **Regions, windows, and smart selection** — Freeze the screen to select an area, window, or UI control, combine multiple windows, restore the last region, or copy HEX colors.
-- **Non-destructive annotation** — Add arrows, shapes, numbered callouts, text, pixelation, or a spotlight with undo/redo, full-resolution PNG/JPG export, and macOS Share. The long screenshot editor lets you scroll through the image.
-- **Scrolling capture** — Scroll up or down to stitch a long screenshot with a live preview, then annotate, copy, save, pin, or extract text.
-- **Floating pins** — Keep a screenshot, clipboard image, or text above other windows with zoom, opacity controls, and in-place re-annotation.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-annotate.gif" width="400" alt="Screenshot annotation demo" /><br />
-      <sub><b>Capture &amp; annotate</b> — mark up regions with non-destructive tools and export cleanly</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-scrolling-capture.gif" width="400" alt="Scrolling capture demo" /><br />
-      <sub><b>Scrolling capture</b> — smooth 60fps stitching with live preview across long pages</sub>
-    </td>
-  </tr>
-</table>
-
-### On-device OCR and customization
-
-- **On-device OCR and smart layout** — Apple Vision recognizes text offline, with direct selection on the original image, smart paragraph reflow, silent copy to clipboard, and image import via Finder, drag and drop, or clipboard. In OCR settings, you can turn off automatic QR detection, automatic copying of results, or text selection on the original image.
-- **Optional AI vision OCR** — Initial recognition and silent OCR always use on-device Apple Vision; you can also add vision-capable models in Settings and switch to them on demand, sending the current image to the chosen endpoint only when you explicitly select or rerun that service.
-- **Themes and preferences** — Configure global shortcuts, translation and OCR service order, screenshot toolbars, and six interface languages; pick separate built-in themes for light and dark while Settings keeps the native macOS look with your theme's accent color.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-ocr.gif" width="400" alt="On-device OCR demo" /><br />
-      <sub><b>On-device OCR</b> — capture any region to extract, edit, reflow, or translate text</sub>
-    </td>
-    <td align="center" width="50%">
       <img src="Docs/assets/demo-settings.gif" width="400" alt="Settings and customization demo" /><br />
-      <sub><b>Settings &amp; themes</b> — configure shortcuts, services, toolbars, and appearance</sub>
+      <sub><b>Settings &amp; themes</b> — configure shortcuts, services, and appearance</sub>
     </td>
   </tr>
 </table>
+
+### Themes and preferences
+
+- **Themes and preferences** — Configure global shortcuts, translation service order, and six interface languages; pick separate built-in themes for light and dark while Settings keeps the native macOS look with your theme's accent color.
 
 ## Download
 
 Seven runs on **macOS 14.0 (Sonoma) or later** on Apple Silicon and Intel.
 
-**Install with Homebrew:**
-
-```sh
-brew install --cask crismakes/tap/seven
-```
-
-**Or download directly:**
+**Download directly:**
 
 1. Under **Assets**, download and open the `.dmg`, or download and unzip the `.zip`. [Latest GitHub Release](https://github.com/crismakes/Seven/releases/latest)
 2. Drag **Seven** into **Applications**, then open it from there.
 
-Seven checks for updates automatically. In **Settings → About**, you can check manually or turn on **Automatically Download and Install**. Signed, notarized releases are listed in the [update feed](appcast.xml).
+Releases are signed and notarized. Download new versions from the [GitHub Releases](https://github.com/crismakes/Seven/releases) page.
 
-Grant **Accessibility** for cross-app selection, Translate & Replace, and optional smart element selection. Grant **Screen Recording** for screenshots, scroll capture, screenshot translation, and screen OCR.
+Grant **Accessibility** for cross-app selection and Translate & Replace.
 
 ## Privacy
 
 - **Zero telemetry** — Seven collects no usage analytics.
 - **Credentials stay on your Mac** — API keys are stored per service instance in a local file with `0700` directory and `0600` file permissions. Keys are excluded from exports and logs.
-- **On-device OCR & opt-in cloud requests** — Initial recognition and silent OCR always run locally with Apple Vision; the current image is sent to a remote endpoint only when you explicitly switch to an AI vision OCR service or rerun it. Online translation sends text to the chosen provider. If local language detection is uncertain, the selected online detector (Youdao by default) can receive up to 500 characters of translation input. You can choose on-device detection in Settings. Speech synthesis defaults to Youdao and requests audio only when you start playback.
-- **Technical diagnostics** — The diagnostics pane is hidden in official releases. Development logs record technical events and metrics such as timings and dimensions. They exclude user text, clipboard and OCR content, images, window titles, and credentials.
+- **Online translation & on-device language detection** — Online translation sends text to the chosen provider. If local language detection is uncertain, the selected online detector (Youdao by default) can receive up to 500 characters of translation input. You can choose on-device detection in Settings. Speech synthesis defaults to Youdao and requests audio only when you start playback.
+- **Technical diagnostics** — The diagnostics pane is hidden in official releases. Development logs record technical events and metrics such as timings and dimensions. They exclude user text, clipboard content, images, window titles, and credentials.
 
 ## Build from source
 
@@ -151,9 +99,9 @@ See [engineering guidelines](AGENTS.md) and the [maintainer release guide (Simpl
 
 ## Acknowledgments
 
-Seven is built with [Sparkle](https://sparkle-project.org/) for app updates, [swift-markdown](https://github.com/swiftlang/swift-markdown) for native Markdown rendering, and [ECDICT](https://github.com/skywind3000/ECDICT) for the optional offline English–Chinese dictionary.
+Seven is built with [swift-markdown](https://github.com/swiftlang/swift-markdown) for native Markdown rendering and [ECDICT](https://github.com/skywind3000/ECDICT) for the optional offline English–Chinese dictionary.
 
-Its workflow is also inspired by great macOS utilities such as Bob, Easydict, and Snipaste.
+Its workflow is inspired by great macOS utilities such as Bob and Easydict.
 
 Community link: [LINUX DO](https://linux.do/).
 

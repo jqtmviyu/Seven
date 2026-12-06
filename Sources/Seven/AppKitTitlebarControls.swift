@@ -11,7 +11,6 @@ final class AppKitTitlebarControls: NSView {
     private let model: TranslationModel
     private let pinButton = AnimatedSymbolButton(symbol: "pin", label: L10n.text("pinWindowP"))
     private let historyButton = SymbolButton(symbol: "clock.arrow.circlepath", label: L10n.text("history.title"))
-    private let screenshotButton = SymbolButton(symbol: "viewfinder", label: L10n.text("translateScreenshot"))
     private let settingsButton = SymbolButton(symbol: "slider.horizontal.3", label: L10n.text("translationServiceSettings"))
     private var lastPinned: Bool?
     private var cancellable: AnyCancellable?
@@ -21,7 +20,7 @@ final class AppKitTitlebarControls: NSView {
         super.init(frame: NSRect(x: 0, y: 0, width: 132, height: 30))
         translatesAutoresizingMaskIntoConstraints = true
 
-        let buttons = [pinButton, historyButton, screenshotButton, settingsButton]
+        let buttons = [pinButton, historyButton, settingsButton]
         let stack = NSStackView(views: buttons)
         stack.orientation = .horizontal
         stack.spacing = Self.iconGap - 2 * Self.hitPadding
@@ -30,7 +29,7 @@ final class AppKitTitlebarControls: NSView {
         addSubview(stack)
 
         // Glyphs vary in width (pin is narrow, history is wide); size buttons by ink width so visible gaps stay uniform.
-        let symbols = [["pin", "pin.fill"], ["clock.arrow.circlepath"], ["viewfinder"], ["slider.horizontal.3"]]
+        let symbols = [["pin", "pin.fill"], ["clock.arrow.circlepath"], ["slider.horizontal.3"]]
         for (button, names) in zip(buttons, symbols) {
             let inkWidth = names.compactMap {
                 Design.Icon.symbol($0)?.withSymbolConfiguration(.init(pointSize: Design.Icon.action, weight: .regular))
@@ -51,8 +50,6 @@ final class AppKitTitlebarControls: NSView {
         pinButton.action = #selector(togglePin)
         historyButton.target = self
         historyButton.action = #selector(openHistory)
-        screenshotButton.target = self
-        screenshotButton.action = #selector(startScreenshot)
         settingsButton.target = self
         settingsButton.action = #selector(openSettings)
 
@@ -66,12 +63,10 @@ final class AppKitTitlebarControls: NSView {
 
     @objc private func togglePin() { model.pinned.toggle() }
     @objc private func openHistory() { model.openHistory() }
-    @objc private func startScreenshot() { model.startScreenshot() }
     @objc private func openSettings() { model.openSettings() }
 
     func refreshInterfaceLanguage() {
         historyButton.updateLocalizedLabel(L10n.text("history.title"))
-        screenshotButton.updateLocalizedLabel(L10n.text("translateScreenshot"))
         settingsButton.updateLocalizedLabel(L10n.text("translationServiceSettings"))
         updatePinButton()
     }

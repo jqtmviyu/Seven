@@ -1,6 +1,6 @@
 # Seven 工程规范
 
-Seven 是原生 macOS 效率套件（AI 翻译、截图、本机 OCR），以 Swift Package 构建。用户文档为 [README](README.md) 及译本（[简中](README.zh-CN.md)、[繁中](README.zh-TW.md)、[日](README.ja.md)、[韩](README.ko.md)、[西](README.es.md)）：修改用户可见功能、安装方式或链接时同步全部 6 份，结构与链接一致由测试检查，内容需人工核对。
+Seven 是原生 macOS 效率套件（AI 翻译），以 Swift Package 构建。用户文档为 [README](README.md) 及译本（[简中](README.zh-CN.md)、[繁中](README.zh-TW.md)、[日](README.ja.md)、[韩](README.ko.md)、[西](README.es.md)）：修改用户可见功能、安装方式或链接时同步全部 6 份，结构与链接一致由测试检查，内容需人工核对。
 
 ## 开发任务与必读文档
 
@@ -10,10 +10,7 @@ Seven 是原生 macOS 效率套件（AI 翻译、截图、本机 OCR），以 Sw
 | 改界面组件、主题、反馈或无障碍 | [设计规范](Docs/Seven设计规范.md)，再读对应模块页 |
 | 改翻译浮窗、服务请求、划词或输入框写回 | [翻译与原地替换](Docs/modules/翻译与原地替换.md) |
 | 改首次引导、设置导航、服务编辑或验证 | [设置与服务草稿](Docs/modules/设置与服务草稿.md) |
-| 改冻结选区、标注、钉图、保存或系统共享 | [截图与钉图](Docs/modules/截图与钉图.md) |
-| 改滚动采集、拼接或长图编辑 | [长截图](Docs/modules/长截图.md) |
-| 改 OCR、图片导入、菜单栏项目或图片快捷键 | [OCR 与图片输入](Docs/modules/OCR与图片输入.md) |
-| 签名、公证、制作 DMG 或发布更新 | [发版与公证](Docs/Release.md) |
+| 签名、公证、制作 DMG 或发布版本 | [发版与公证](Docs/Release.md) |
 
 ## 常用命令
 
@@ -21,12 +18,12 @@ Seven 是原生 macOS 效率套件（AI 翻译、截图、本机 OCR），以 Sw
 swift build              # CI 以 -warnings-as-errors 构建，须零警告
 swift test               # 每次提交前运行，须全部通过
 ./build-app.sh release   # 打包当前架构；--variant <name> 生成独立 Bundle ID 与数据目录的试用包
-./Tools/release.sh       # Universal 发布包、公证与 Sparkle appcast
+./Tools/release.sh       # Universal 发布包与公证
 ```
 
 ## 由测试执行的规则
 
-以下规则以测试为准，违反即失败，不在此重复细节：`RepositoryPolicyLintTests`（`try!`/`as!`、已删除旧类型、英文注释、凭据与本机路径、离线测试、诊断字段白名单、README 结构）、`AppDelegateStateLintTests` 与 `TranslationModelStateLintTests`（受保护状态的写入文件）、`InterfaceLocalizationTests`（六种界面语言的键、复数、InfoPlist 与占位符）、`DevelopmentDiagnosticsTests` 与 `ScreenshotScrollTraceTests`（诊断仅限开发渠道）、`DocumentationIntegrityTests`（文档链接与上表路由）。
+以下规则以测试为准，违反即失败，不在此重复细节：`RepositoryPolicyLintTests`（`try!`/`as!`、已删除旧类型、英文注释、凭据与本机路径、离线测试、诊断字段白名单、README 结构）、`AppDelegateStateLintTests` 与 `TranslationModelStateLintTests`（受保护状态的写入文件）、`InterfaceLocalizationTests`（六种界面语言的键、复数与占位符）、`DevelopmentDiagnosticsTests`（诊断仅限开发渠道）、`DocumentationIntegrityTests`（文档链接与上表路由）。
 
 ## 需要判断的规则
 

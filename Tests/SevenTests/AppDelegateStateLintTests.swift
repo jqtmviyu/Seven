@@ -6,10 +6,10 @@ final class AppDelegateStateLintTests: XCTestCase {
     // Lists only mutable stored properties widened from private to internal during file splitting that are still retained.
     // model, inputReplacement, and settings/history windows remain private(set) and do not need duplicate setter guards.
     private static let protectedProperties = [
-        "item", "panel", "selectionMenuItem", "screenshotMenuItem",
-        "localKeyMonitor", "selectionTask", "selectionGate", "screenshotTask", "screenshotGate",
+        "item", "panel", "selectionMenuItem",
+        "localKeyMonitor", "selectionTask", "selectionGate",
         "hasRememberedPanelPosition", "preferredPanelHeight",
-        "replacementMenuItem", "inputMenuItem", "screenshotEditors", "scrollCapture", "ocrWindowController", "imageEntriesReady", "pendingImageURLs"
+        "replacementMenuItem", "inputMenuItem"
     ]
 
     private static func isOwnerFile(_ name: String) -> Bool {
@@ -32,7 +32,7 @@ final class AppDelegateStateLintTests: XCTestCase {
             try NSRegularExpression(pattern: pattern).matches(in: source, range: range).filter { match in
                 let receiver = (source as NSString).substring(with: match.range(at: 1))
                 let name = (source as NSString).substring(with: match.range(at: 2))
-                // Types such as ScreenshotCapture have their own self.panel.
+                // Other types may declare their own self.panel.
                 // Allow only same-named self members declared in source; external writes like delegate.panel must still be blocked.
                 let ownDeclaration = #"\b(?:let|var)\s+"# + NSRegularExpression.escapedPattern(for: name) + #"\b"#
                 return receiver != "self" || source.range(of: ownDeclaration, options: .regularExpression) == nil

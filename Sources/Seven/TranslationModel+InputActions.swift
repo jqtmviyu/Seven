@@ -104,23 +104,6 @@ extension TranslationModel {
         status = "划词翻译未完成"
     }
 
-    func prepareScreenshotText(_ value: String, needsReview: Bool = false) {
-        prepareSelectedText(value)
-        status = needsReview
-            ? "识别质量较低，请校对后按 Enter 翻译"
-            : "已识别截图文字 · \(value.count) 字符"
-    }
-
-    func presentScreenshotError(_ error: ScreenshotTranslationError) {
-        speech.stop()
-        cancel()
-        historyRound = nil
-        serviceResults = []
-        issue = .forError(error)
-        recoveryAction = nil
-        status = "截图翻译未完成"
-    }
-
     var canRetryGlobalIssue: Bool {
         hasInputText && issue == Self.noServicesIssue
     }
@@ -136,7 +119,6 @@ extension TranslationModel {
     func hide() { speech.stop(); cancel(); onHide?() }
     func openSettings() { onOpenSettings?() }
     func openHistory() { onOpenHistory?() }
-    func startScreenshot() { onStartScreenshot?() }
 
     var hasInputText: Bool { !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 

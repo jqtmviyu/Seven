@@ -22,34 +22,9 @@
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>0.18.1</string>
     <key>CFBundleVersion</key><string>77</string>
-    <key>SUFeedURL</key><string>https://raw.githubusercontent.com/crismakes/Seven/main/appcast.xml</string>
-    <!-- Replace with the public key printed by Sparkle's generate_keys before publishing. -->
-    <key>SUPublicEDKey</key><string>ml/8QUAGsrwBHSbal4SqbCcO0YV5rqCBoQz5UYhqdnc=</string>
-    <key>SUEnableAutomaticChecks</key><true/>
-    <key>SUAutomaticallyUpdate</key><false/>
-    <key>SUAllowsAutomaticUpdates</key><true/>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
-    <key>CFBundleDocumentTypes</key>
-    <array>
-        <dict>
-            <key>CFBundleTypeName</key><string>图片文字识别</string>
-            <key>CFBundleTypeRole</key><string>Viewer</string>
-            <key>LSHandlerRank</key><string>Alternate</string>
-            <key>LSItemContentTypes</key>
-            <array>
-                <string>public.png</string>
-                <string>public.jpeg</string>
-                <string>public.heic</string>
-                <string>public.tiff</string>
-                <string>com.microsoft.bmp</string>
-                <string>com.compuserve.gif</string>
-                <string>org.webmproject.webp</string>
-            </array>
-        </dict>
-    </array>
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
-    <key>NSScreenCaptureUsageDescription</key><string>Seven 使用屏幕截图来进行框选截图、文字识别与区域翻译。</string>
     <key>NSHumanReadableCopyright</key><string>Copyright © 2026 cris_sun.</string>
 </dict>
 </plist>

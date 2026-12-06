@@ -5,7 +5,7 @@
 <h1 align="center">Seven</h1>
 
 <p align="center">
-  <strong>AI 번역, 스크린샷 주석, 온디바이스 텍스트 인식을 하나로 묶은 네이티브 macOS 메뉴 막대 앱.</strong>
+  <strong>AI 번역에 집중한 네이티브 macOS 메뉴 막대 앱.</strong>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 <h3 align="center"><a href="https://github.com/crismakes/Seven/releases/latest">최신 릴리스 다운로드</a></h3>
 
-<p align="center">Apple 서명 및 공증 완료 · 앱 내 자동 업데이트 지원 · MIT 오픈소스</p>
+<p align="center">Apple 서명 및 공증 완료 · MIT 오픈소스</p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong> · <a href="README.es.md">Español</a>
@@ -29,8 +29,7 @@
 
 ### 앱을 넘나드는 번역과 다듬기
 
-- **선택 영역·입력·스크린샷 번역** — 어느 앱에서나 텍스트를 선택하거나 입력 패널을 열고, 이미지·자막을 캡처해 바로 번역합니다. 자주 쓰는 두 언어 사이에서 대상 언어를 자동으로 전환합니다.
-- **이미지 내 번역** — 영역을 직접 지정하거나 스크린샷 도구 막대에서 실행해 번역문을 이미지 제자리에 겹쳐 표시합니다. 원본과 번역본 전환, 복사, 저장 및 추가 편집을 지원합니다.
+- **선택 영역·입력 번역** — 어느 앱에서나 텍스트를 선택하거나 입력 패널을 열어 바로 번역합니다. 자주 쓰는 두 언어 사이에서 대상 언어를 자동으로 전환합니다.
 - **번역하여 바꾸기** — 채팅창이나 입력란에서 모국어로 초안을 작성한 뒤 선택해 제자리에서 바로 번역문으로 교체합니다.
 - **멀티 서비스·AI 프롬프트·기록** — Apple 번역, Youdao, Google, 다운로드 가능한 오프라인 영중 사전과 함께 OpenAI, Claude, Gemini, DeepSeek 등 호환 엔드포인트를 연결할 수 있으며, 사용자 지정 프롬프트, Markdown 렌더링, 음성 읽기, JSON/Markdown 내보내기를 지원합니다.
 
@@ -41,86 +40,35 @@
       <sub><b>선택 영역 번역</b> — 어느 앱에서나 텍스트를 선택하고 단축키로 즉시 번역</sub>
     </td>
     <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-translate.gif" width="400" alt="스크린샷 번역 데모" /><br />
-      <sub><b>스크린샷 번역</b> — 이미지나 자막 속 텍스트를 캡처해 온디바이스 인식 후 번역</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-image-translation.gif" width="400" alt="이미지 내 번역 데모" /><br />
-      <sub><b>이미지 내 번역</b> — 이미지 위 텍스트를 제자리에 번역해 비교·복사·저장</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-translate-replace.gif" width="400" alt="번역하여 바꾸기 데모" /><br />
-      <sub><b>번역하여 바꾸기</b> — 채팅창이나 입력란에 모국어로 작성하고 제자리에서 바로 번역문으로 교체</sub>
-    </td>
-  </tr>
-</table>
-
-### 캡처, 주석 및 화면 고정
-
-- **영역, 창 및 스마트 선택** — 화면을 고정한 채 영역, 창 또는 UI 요소를 선택하고, 여러 창을 조합하거나 마지막 영역 복원 및 HEX 색상 복사를 지원합니다.
-- **비파괴 주석** — 화살표, 도형, 번호 말풍선, 텍스트, 모자이크, 스포트라이트를 추가하며 실행 취소·다시 실행, 원본 해상도 PNG/JPG 내보내기 및 macOS 공유를 지원합니다. 스크롤 캡처 편집기에서 이미지를 스크롤하여 볼 수 있습니다.
-- **스크롤 캡처** — 위아래로 스크롤하며 실시간 미리보기와 함께 긴 스크린샷을 이어 붙이고, 완료 후 바로 주석·복사·저장·화면 고정·텍스트 추출을 이어갈 수 있습니다.
-- **플로팅 핀(화면 고정)** — 스크린샷, 클립보드 이미지 또는 텍스트를 다른 창 위에 띄워 확대/축소, 불투명도 조절 및 제자리 재주석을 지원합니다.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-annotate.gif" width="400" alt="스크린샷 주석 데모" /><br />
-      <sub><b>캡처 및 주석</b> — 비파괴 도구로 영역을 표시하고 깔끔하게 내보내기</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-scrolling-capture.gif" width="400" alt="스크롤 캡처 데모" /><br />
-      <sub><b>스크롤 캡처</b> — 부드러운 60fps 이어 붙이기와 실시간 미리보기로 긴 페이지 캡처</sub>
-    </td>
-  </tr>
-</table>
-
-### 온디바이스 OCR 및 개인화 설정
-
-- **온디바이스 OCR 및 스마트 정리** — Apple Vision으로 오프라인 텍스트를 인식하며, 원본 이미지 위 직접 선택, 단락 자동 정리, 무음 클립보드 복사 및 Finder·드래그 앤 드롭·클립보드 이미지 가져오기를 지원합니다. OCR 설정에서 QR 코드 자동 인식, 결과 자동 복사, 원본 이미지의 텍스트 선택을 끌 수 있습니다.
-- **AI 비전 OCR(선택 사항)** — 최초 인식과 무음 OCR은 항상 로컬 Apple Vision을 사용합니다. 설정에서 비전 모델을 추가할 수 있으며, 사용자가 원격 AI 서비스로 직접 전환하거나 다시 인식을 실행할 때만 현재 이미지가 선택한 엔드포인트로 전송됩니다.
-- **테마 및 사용자 지정** — 전역 단축키, 번역·OCR 서비스 순서, 도구 막대와 6개 인터페이스 언어를 자유롭게 설정합니다. 라이트/다크별 내장 테마를 지정할 수 있으며, 설정 창은 macOS 기본 외관을 유지하고 강조 색상만 반영합니다.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-ocr.gif" width="400" alt="온디바이스 OCR 데모" /><br />
-      <sub><b>온디바이스 OCR</b> — 원하는 영역에서 텍스트를 추출하고 원본 대조, 정리, 번역까지 한 번에</sub>
-    </td>
-    <td align="center" width="50%">
       <img src="Docs/assets/demo-settings.gif" width="400" alt="설정 및 테마 데모" /><br />
-      <sub><b>설정 및 테마</b> — 단축키, 번역·OCR 서비스, 도구 막대 및 외관을 취향대로 구성</sub>
+      <sub><b>설정 및 테마</b> — 단축키, 번역 서비스 및 외관을 취향대로 구성</sub>
     </td>
   </tr>
 </table>
+
+### 테마 및 사용자 지정
+
+- **테마 및 사용자 지정** — 전역 단축키, 번역 서비스 순서와 6개 인터페이스 언어를 자유롭게 설정합니다. 라이트/다크별 내장 테마를 지정할 수 있으며, 설정 창은 macOS 기본 외관을 유지하고 강조 색상만 반영합니다.
 
 ## 다운로드
 
 Apple Silicon 및 Intel Mac의 **macOS 14.0(Sonoma) 이상**에서 실행됩니다.
 
-**Homebrew로 설치:**
-
-```sh
-brew install --cask crismakes/tap/seven
-```
-
-**또는 직접 다운로드:**
+**직접 다운로드:**
 
 1. **Assets**에서 `.dmg`를 내려받아 열거나 `.zip`을 내려받아 압축을 풉니다. [GitHub 최신 릴리스](https://github.com/crismakes/Seven/releases/latest)
 2. **Seven**을 **Applications(응용 프로그램)** 폴더로 드래그한 뒤 실행합니다.
 
-Seven은 업데이트를 자동으로 확인합니다. **설정 → 앱 정보**에서 수동으로 확인하거나 **자동으로 다운로드 및 설치**를 켤 수 있습니다. 서명 및 공증된 릴리스는 [업데이트 피드](appcast.xml)에 게시됩니다.
+릴리스는 서명 및 공증되었습니다. 새 버전은 [GitHub Releases](https://github.com/crismakes/Seven/releases) 페이지에서 내려받으세요.
 
-앱 간 선택 번역, 번역하여 바꾸기, 선택적 스마트 요소 선택에는 **손쉬운 사용** 권한이 필요합니다. 스크린샷, 스크롤 캡처, 스크린샷 번역 및 화면 OCR에는 **화면 기록** 권한이 필요합니다.
+앱 간 선택 번역과 번역하여 바꾸기에는 **손쉬운 사용** 권한이 필요합니다.
 
 ## 개인정보 보호
 
 - **텔레메트리 없음** — Seven은 사용 통계를 수집하지 않습니다.
 - **자격 증명은 Mac에만 보관** — API 키는 서비스 인스턴스별로 로컬 파일(`0700` 디렉터리 권한, `0600` 파일 권한)에 저장되며 내보내기 및 로그에서 제외됩니다.
-- **온디바이스 OCR 및 선택적 외부 전송** — 최초 인식과 무음 OCR은 항상 Apple Vision이 로컬에서 처리하며, 사용자가 원격 AI 비전 OCR 서비스를 직접 선택하거나 다시 인식할 때만 현재 이미지가 선택한 엔드포인트로 전송됩니다. 온라인 번역 사용 시에만 선택한 서비스로 텍스트가 전송됩니다. 로컬 언어 감지가 불확실할 경우 선택한 온라인 감지기(기본값: Youdao)에 번역 입력 최대 500자가 전송될 수 있으며, 설정에서 온디바이스 감지만 사용하도록 바꿀 수 있습니다. 음성 합성은 기본적으로 Youdao를 사용하며 재생을 시작할 때만 오디오를 요청합니다.
-- **기술 진단 로그** — 정식 릴리스에서는 진단 화면이 숨겨집니다. 개발 빌드 로그는 소요 시간·해상도 등 기술 지표만 기록하며 사용자 텍스트, 클립보드·OCR 내용, 이미지, 창 제목, 자격 증명은 기록하지 않습니다.
+- **온라인 번역 및 온디바이스 언어 감지** — 온라인 번역 사용 시에만 선택한 서비스로 텍스트가 전송됩니다. 로컬 언어 감지가 불확실할 경우 선택한 온라인 감지기(기본값: Youdao)에 번역 입력 최대 500자가 전송될 수 있으며, 설정에서 온디바이스 감지만 사용하도록 바꿀 수 있습니다. 음성 합성은 기본적으로 Youdao를 사용하며 재생을 시작할 때만 오디오를 요청합니다.
+- **기술 진단 로그** — 정식 릴리스에서는 진단 화면이 숨겨집니다. 개발 빌드 로그는 소요 시간·해상도 등 기술 지표만 기록하며 사용자 텍스트, 클립보드 내용, 이미지, 창 제목, 자격 증명은 기록하지 않습니다.
 
 ## 소스에서 빌드
 
@@ -151,9 +99,9 @@ open Seven.app
 
 ## 감사의 말
 
-Seven은 앱 업데이트에 [Sparkle](https://sparkle-project.org/), 네이티브 Markdown 렌더링에 [swift-markdown](https://github.com/swiftlang/swift-markdown), 선택적 오프라인 영중 사전 데이터에 [ECDICT](https://github.com/skywind3000/ECDICT)를 사용합니다.
+Seven은 네이티브 Markdown 렌더링에 [swift-markdown](https://github.com/swiftlang/swift-markdown), 선택적 오프라인 영중 사전 데이터에 [ECDICT](https://github.com/skywind3000/ECDICT)를 사용합니다.
 
-또한 Bob, Easydict, Snipaste 같은 훌륭한 macOS 유틸리티에서 많은 영감을 받았습니다.
+또한 Bob, Easydict 같은 훌륭한 macOS 유틸리티에서 많은 영감을 받았습니다.
 
 커뮤니티 링크: [LINUX DO](https://linux.do/)
 

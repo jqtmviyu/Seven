@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Security fixes are released for the latest public version of Seven listed on [GitHub Releases](https://github.com/crismakes/Seven/releases/latest) and the [Sparkle update feed](appcast.xml).
+Security fixes are released for the latest public version of Seven listed on [GitHub Releases](https://github.com/crismakes/Seven/releases/latest).
 
 ## Reporting a Vulnerability
 
@@ -12,7 +12,7 @@ Use GitHub's [private vulnerability reporting](https://github.com/crismakes/Seve
 
 - Affected version and macOS release
 - Steps to reproduce or proof of concept
-- Potential impact (for example, credential exposure, unauthorized file/network access, or update verification bypass)
+- Potential impact (for example, credential exposure or unauthorized file/network access)
 
 You can expect an initial response within a few days.
 
@@ -20,5 +20,5 @@ You can expect an initial response within a few days.
 
 - **Zero telemetry**: Seven collects no analytics or usage tracking.
 - **Local credentials**: API keys are stored only on your Mac in a local file (`0700` directory, `0600` file permissions) and are excluded from exports and logs.
-- **Verified updates**: Official releases are signed with an Apple Developer ID certificate, notarized by Apple, and verified by Sparkle using EdDSA signatures.
-- **On-device OCR**: Text recognition runs locally through Apple Vision; online translation and speech requests are sent only to the services you enable.
+- **Signed releases**: Official releases are signed with an Apple Developer ID certificate and notarized by Apple. Download new versions from the GitHub Releases page.
+- **On-device language detection**: Online translation and speech requests are sent only to the services you enable.

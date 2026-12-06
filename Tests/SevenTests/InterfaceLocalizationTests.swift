@@ -75,17 +75,15 @@ final class InterfaceLocalizationTests: XCTestCase {
 
         let base = try XCTUnwrap(L10n.resourceBundle(for: .english))
         let baseStrings: [String: String] = try readPlist("Localizable", extension: "strings", in: base)
-        let baseInfo: [String: String] = try readPlist("InfoPlist", extension: "strings", in: base)
         let basePlurals: [String: [String: Any]] = try readPlist("Localizable", extension: "stringsdict", in: base)
         for language in InterfaceLanguage.allCases where language != .system {
             let code = language.rawValue
             let bundle = try XCTUnwrap(L10n.resourceBundle(for: language), code)
             let strings: [String: String] = try readPlist("Localizable", extension: "strings", in: bundle)
-            let info: [String: String] = try readPlist("InfoPlist", extension: "strings", in: bundle)
             let plurals: [String: [String: Any]] = try readPlist("Localizable", extension: "stringsdict", in: bundle)
             let checksForHan = [.english, .korean, .spanish].contains(language)
 
-            for (reference, translation) in [(baseStrings, strings), (baseInfo, info)] {
+            for (reference, translation) in [(baseStrings, strings)] {
                 XCTAssertEqual(Set(translation.keys), Set(reference.keys), code)
                 for (key, value) in translation {
                     XCTAssertFalse(value.isEmpty, "\(code).\(key)")
@@ -194,21 +192,18 @@ extension InterfaceLocalizationTests {
         XCTAssertNotEqual(verify(.english), verify(.simplifiedChinese))
     }
 
-    func testStoredErrorsAndOCRFallbackFollowDisplayLanguage() {
+    func testStoredErrorsFollowDisplayLanguage() {
         let error = TranslationError.transport(.key("service.requestTimedOut", .key("googleTranslate")))
         let message = LocalizedMessage.forError(error)
-        let resolve: (InterfaceLanguage) -> (error: String, languageName: String) = { language in
+        let resolve: (InterfaceLanguage) -> String = { language in
             L10n.$languageOverride.withValue(language) {
-                let name = OCRRecognitionLanguages.name("da")
-                XCTAssertEqual(name, L10n.locale.localizedString(forIdentifier: "da"))
                 XCTAssertEqual(message.text, L10n.format("service.requestTimedOut", L10n.text("googleTranslate")))
-                return (message.text, name)
+                return message.text
             }
         }
         let english = resolve(.english)
         let chinese = resolve(.simplifiedChinese)
-        XCTAssertNotEqual(english.error, chinese.error)
-        XCTAssertNotEqual(english.languageName, chinese.languageName)
+        XCTAssertNotEqual(english, chinese)
     }
 }
 
@@ -261,7 +256,7 @@ extension InterfaceLocalizationTests {
             model.serviceResults = [result]
             let card = AppKitServiceCardView(model: model, provider: service.id)
 
-            let text = try XCTUnwrap(screenshotDescendants(of: card).compactMap { $0 as? StreamingResultTextView }.first)
+            let text = try XCTUnwrap(viewDescendants(of: card).compactMap { $0 as? StreamingResultTextView }.first)
             let chinese = L10n.$languageOverride.withValue(.simplifiedChinese) {
                 card.apply(result, hasCurrentResult: true, suppressBody: false, animated: false)
                 XCTAssertEqual(text.string, L10n.text(messageKey))
@@ -276,7 +271,7 @@ extension InterfaceLocalizationTests {
                 XCTAssertEqual(text.string, L10n.text(messageKey))
                 XCTAssertNotEqual(text.string, chinese)
                 if phase == .failure {
-                    let retry = try XCTUnwrap(screenshotDescendants(of: card).compactMap { $0 as? NSButton }
+                    let retry = try XCTUnwrap(viewDescendants(of: card).compactMap { $0 as? NSButton }
                         .first { $0.action == NSSelectorFromString("retryResult") })
                     XCTAssertEqual(retry.accessibilityLabel(), L10n.format("retry2", result.title))
                 }

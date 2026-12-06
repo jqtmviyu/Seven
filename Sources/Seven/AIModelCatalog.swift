@@ -28,12 +28,10 @@ final class AIModelCatalogService: @unchecked Sendable {
 
     deinit { session.invalidateAndCancel() }
 
-    func fetchModels(configuration: ServiceConfiguration, apiKey: String, allowsKeylessLoopback: Bool = false) async throws -> AIModelCatalog {
+    func fetchModels(configuration: ServiceConfiguration, apiKey: String) async throws -> AIModelCatalog {
         let key = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
         let endpoint = try Self.modelsURL(for: configuration)
-        let loopback = ServiceEndpoint.isLoopbackHost(endpoint.host)
-        let compatible = configuration.apiStyle == .openAICompatible || configuration.apiStyle == .openAIResponses
-        guard !key.isEmpty || (allowsKeylessLoopback && loopback && compatible) else {
+        guard !key.isEmpty else {
             throw TranslationError.configuration("需要 API Key 才能获取模型列表。")
         }
         var request = URLRequest(url: endpoint)

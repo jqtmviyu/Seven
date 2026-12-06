@@ -66,37 +66,30 @@ final class HotKeyAndSelectionTests: XCTestCase {
         XCTAssertNotNil(defaults.data(forKey: "inputHotKey.v1"))
         XCTAssertNil(defaults.data(forKey: "selectionHotKey.v1"))
         XCTAssertNotEqual(KeyboardShortcut.inputDefault, .selectionDefault)
-        XCTAssertNotEqual(KeyboardShortcut.inputDefault, .screenshotDefault)
     }
 
     @MainActor
-    func testDefaultRegionCaptureCanBeClearedRestoredAndRecordedAfterRestart() throws {
-        let defaults = try XCTUnwrap(isolatedDefaults())
-        let storageKey = HotKeyManager.regionCaptureStorageKey
-        let initial = HotKeyManager.regionCapture(defaults: defaults, scope: .local)
+    func testClearingTranslationShortcutPersistsAcrossLaunches() throws {
+        let suite = "SevenTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(isolatedDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
 
-        XCTAssertTrue(initial.allowsUnset)
-        XCTAssertTrue(initial.isEnabled)
-        XCTAssertEqual(initial.shortcut.displayName, "⌃⌥S")
-        XCTAssertNil(defaults.object(forKey: storageKey))
+        let manager = HotKeyManager(
+            defaults: defaults, storageKey: "selectionHotKey.v1", defaultShortcut: .selectionDefault,
+            identifierID: 1, actionLabel: "划词翻译", allowsUnset: true, scope: .local
+        )
+        XCTAssertTrue(manager.isEnabled)
+        manager.clear()
+        XCTAssertFalse(manager.isEnabled)
+        XCTAssertEqual(defaults.object(forKey: "selectionHotKey.v1") as? Bool, false)
 
-        initial.clear()
-        XCTAssertFalse(initial.isEnabled)
-        let cleared = HotKeyManager.regionCapture(defaults: defaults, scope: .local)
-        XCTAssertFalse(cleared.isEnabled)
-
-        XCTAssertNil(cleared.reset())
-        let restored = HotKeyManager.regionCapture(defaults: defaults, scope: .local)
-        XCTAssertTrue(restored.isEnabled)
-        XCTAssertEqual(restored.shortcut, .regionCaptureDefault)
-
-        restored.clear()
-        let recording = HotKeyManager.regionCapture(defaults: defaults, scope: .local)
-        let alternate = KeyboardShortcut(keyCode: UInt32(kVK_ANSI_8), carbonModifiers: UInt32(controlKey | optionKey), keyLabel: "8")
-        XCTAssertTrue(recording.update(alternate))
-        let reopened = HotKeyManager.regionCapture(defaults: defaults, scope: .local)
-        XCTAssertTrue(reopened.isEnabled)
-        XCTAssertEqual(reopened.shortcut, alternate)
+        let reopened = HotKeyManager(
+            defaults: defaults, storageKey: "selectionHotKey.v1", defaultShortcut: .selectionDefault,
+            identifierID: 1, actionLabel: "划词翻译", allowsUnset: true, scope: .local
+        )
+        XCTAssertFalse(reopened.isEnabled, "单按 ⌫ 清空后重启应保持未设置")
+        XCTAssertNil(reopened.reset()?.text)
+        XCTAssertTrue(reopened.isEnabled, "恢复默认后应重新启用快捷键")
     }
 
     @MainActor
@@ -304,25 +297,6 @@ final class HotKeyAndSelectionTests: XCTestCase {
         XCTAssertFalse(shortcut(kVK_ANSI_C, optionKey).conflictsWithSystemShortcut, "⌥C")
         XCTAssertFalse(shortcut(kVK_ANSI_2, cmdKey).conflictsWithSystemShortcut, "⌘2")
         XCTAssertFalse(shortcut(kVK_ANSI_C, cmdKey | optionKey).conflictsWithSystemShortcut, "⌘⌥C")
-    }
-
-    @MainActor
-    func testScreenshotShortcutUsesIndependentStorage() throws {
-        let suite = "SevenTests.\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(isolatedDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-
-        let manager = HotKeyManager(
-            defaults: defaults,
-            storageKey: "screenshotHotKey.v1",
-            defaultShortcut: .screenshotDefault,
-            identifierID: 2,
-            actionLabel: "截图翻译"
-        )
-
-        XCTAssertEqual(manager.shortcut, .screenshotDefault)
-        XCTAssertNotNil(defaults.data(forKey: "screenshotHotKey.v1"))
-        XCTAssertNil(defaults.data(forKey: "selectionHotKey.v1"))
     }
 
     func testPasteboardSnapshotRestoresMultipleTypes() throws {

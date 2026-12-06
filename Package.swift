@@ -7,7 +7,6 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [.executable(name: "Seven", targets: ["Seven"])],
     dependencies: [
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.10.1"),
         .package(url: "https://github.com/swiftlang/swift-markdown.git", exact: "0.7.3")
     ],
     targets: [
@@ -16,11 +15,9 @@ let package = Package(
             name: "Seven",
             dependencies: [
                 "ScrollRegistrationCore",
-                .product(name: "Sparkle", package: "Sparkle"),
                 .product(name: "Markdown", package: "swift-markdown")
             ],
-            resources: [.process("Localization"), .copy("Art/Shiba.usdz")],
-            linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]
+            resources: [.process("Localization"), .copy("Art/Shiba.usdz")]
         ),
         .testTarget(name: "SevenTests", dependencies: ["Seven"])
     ]

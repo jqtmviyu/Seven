@@ -423,15 +423,14 @@ final class TranslationModelTests: XCTestCase {
         )
         defer { model.cancel() }
         model.updateInput("Previous source")
-        let cases: [(AppDelegate.TranslationCaptureFailure, PermissionGuide.Permission, String, String)] = [
-            (.selection(.accessibilityPermission), .accessibility, "accessibilityPermissionRequired", "openAccessibilitySettings"),
-            (.screenshot(.permissionDenied), .screenRecording, "sevenNeedsScreenRecordingPermissionToCapture", "openScreenRecordingSettings")
+        let cases: [(SelectionReadError, PermissionGuide.Permission, String, String)] = [
+            (.accessibilityPermission, .accessibility, "accessibilityPermissionRequired", "openAccessibilitySettings")
         ]
 
         for (failure, permission, title, settingsButton) in cases {
             for response in [NSApplication.ModalResponse.alertFirstButtonReturn, .alertSecondButtonReturn, .abort] {
                 var events: [String] = []
-                AppDelegate.routeTranslationCaptureFailure(failure, model: model, authorize: {
+                AppDelegate.routeSelectionFailure(failure, model: model, authorize: {
                     XCTAssertEqual($0, permission)
                     events.append("authorize")
                 }, presentAlert: { alert in
@@ -449,31 +448,6 @@ final class TranslationModelTests: XCTestCase {
                 XCTAssertEqual(model.input, "Previous source")
             }
         }
-    }
-
-    func testScreenshotCaptureIssueClearsWhenRecognitionSucceeds() throws {
-        let defaults = try XCTUnwrap(modelDefaults())
-        let model = TranslationModel(
-            service: ControlledService(), credentials: MemoryCredentials(),
-            settings: SettingsStore(defaults: defaults)
-        )
-        defer { model.cancel() }
-        var presentations = 0
-        AppDelegate.routeTranslationCaptureFailure(.screenshot(.noText), model: model, authorize: { _ in
-            XCTFail("Empty recognition should display a translation issue")
-        }, presentAlert: { _ in
-            XCTFail("Empty recognition should not show a modal alert")
-            return .abort
-        }, present: { presentations += 1 })
-        XCTAssertEqual(presentations, 1)
-        XCTAssertEqual(model.issue, ScreenshotTranslationError.noText.issue)
-
-        model.prepareScreenshotText("Recovered OCR text")
-
-        XCTAssertNil(model.errorMessage)
-        XCTAssertNil(model.recoveryTitle)
-        XCTAssertEqual(model.input, "Recovered OCR text")
-        XCTAssertFalse(model.isLoading)
     }
 
     func testSelectedTextReplacesDraftWithoutStartingARequest() throws {

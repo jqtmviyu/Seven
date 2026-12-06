@@ -5,17 +5,6 @@ import AppKit
 extension SettingsView {
     var diagnosticsPane: some View {
         SettingsForm {
-            SettingsGroup("滚动截图诊断") {
-                SettingsToggleRow("记录滚动截图诊断", isOn: $scrollDiagnosticsEnabled,
-                    explanation: "仅记录滚动方向、尺寸、匹配结果与耗时，不保存截图或页面文字。")
-                SettingsButtonRow("诊断文件") {
-                    Button("打开滚动截图诊断文件夹") {
-                        try? FileManager.default.createDirectory(at: ScreenshotScrollTrace.directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-                        NSWorkspace.shared.open(ScreenshotScrollTrace.directory)
-                    }
-                }
-            }
-
             SettingsGroup("本地日志") {
                 SettingsButtonRow("日志文件") {
                     Button("在访达中显示") { NSWorkspace.shared.activateFileViewerSelecting([diagnostics.fileURL]) }

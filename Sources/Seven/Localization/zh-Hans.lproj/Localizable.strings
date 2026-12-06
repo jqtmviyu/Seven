@@ -240,7 +240,7 @@
 "followPointer" = "跟随鼠标";
 "followSystem" = "跟随系统";
 "contentFontSize" = "正文字号";
-"contentFontSizeDescription" = "在翻译浮窗或 OCR 窗口中按住 ⌘ 滚动，可调整字号。";
+"contentFontSizeDescription" = "在翻译浮窗中按住 ⌘ 滚动，可调整字号。";
 "maximumInputHeightDescription" = "设置的行数会根据字体的大小变化而自动改变";
 "pointSizeValue" = "%1$@ pt";
 "fontSize" = "字号";

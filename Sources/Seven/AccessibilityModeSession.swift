@@ -2,41 +2,41 @@ import ApplicationServices
 import os
 
 /// Runtime AX mode of the target app, not system TCC authorization; never reads titles, text, or input values.
-enum FrozenSmartAccessibilityAttribute: String, CaseIterable, Sendable {
+enum AccessibilityModeAttribute: String, CaseIterable, Sendable {
     case manual = "AXManualAccessibility"
     case enhanced = "AXEnhancedUserInterface"
 }
-protocol FrozenSmartAccessibilityAttributes: Sendable {
-    func read(_ attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> Bool?
+protocol AccessibilityModeAttributes: Sendable {
+    func read(_ attribute: AccessibilityModeAttribute, in pid: pid_t) -> Bool?
     @discardableResult
-    func set(_ value: Bool, for attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> AXError
+    func set(_ value: Bool, for attribute: AccessibilityModeAttribute, in pid: pid_t) -> AXError
 }
-struct SystemFrozenSmartAccessibilityAttributes: FrozenSmartAccessibilityAttributes {
+struct SystemAccessibilityModeAttributes: AccessibilityModeAttributes {
     private func application(_ pid: pid_t) -> AXUIElement {
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.05)
         return app
     }
-    func read(_ attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> Bool? {
+    func read(_ attribute: AccessibilityModeAttribute, in pid: pid_t) -> Bool? {
         var value: CFTypeRef?
         guard AXUIElementCopyAttributeValue(application(pid), attribute.rawValue as CFString, &value) == .success else { return nil }
         return value as? Bool
     }
-    func set(_ value: Bool, for attribute: FrozenSmartAccessibilityAttribute, in pid: pid_t) -> AXError {
+    func set(_ value: Bool, for attribute: AccessibilityModeAttribute, in pid: pid_t) -> AXError {
         // AppKit may return notImplemented even after changing the mode; callers must read back to verify rather than trusting the status code alone.
         AXUIElementSetAttributeValue(application(pid), attribute.rawValue as CFString, value ? kCFBooleanTrue : kCFBooleanFalse)
     }
 }
 
 /// A selection session owns on-demand AX mode activation; finishing immediately blocks new preparations and restores external state in the background.
-/// Closing the screenshot overlay must not block on cross-process AX calls; callers can await the returned task to confirm restoration.
+/// Closing the overlay must not block on cross-process AX calls; callers can await the returned task to confirm restoration.
 /// Prefers Electron's manual mode; never overwrites a mode that was already true and never guesses prior values of unreadable attributes.
-struct FrozenSmartAccessibilitySession: Sendable {
+struct AccessibilityModeSession: Sendable {
     // Cold-started WebKit trees take ~2.6s to publish; apply this wait only during initial preparation without expanding per-query AX budgets.
     static let warmupTimeout: TimeInterval = 3
     static let warmupInterval: Duration = .milliseconds(100)
     private struct ModeChange: Sendable {
-        let attribute: FrozenSmartAccessibilityAttribute
+        let attribute: AccessibilityModeAttribute
         // Electron may take several polling intervals after enabling before the readback reflects the updated value.
         let restoreWhilePending: Bool
     }
@@ -47,14 +47,14 @@ struct FrozenSmartAccessibilitySession: Sendable {
     // Prepare and restore in submission order so finish-then-prepare capture transitions remain serialized.
     // Independent overlapping sessions do not share attribute ownership and cannot guarantee mode lifecycle across arbitrary interleaving.
     // Call synchronous preparation only from background queries; finishing a session only enqueues restoration without waiting on this queue.
-    private static let operations = DispatchQueue(label: "Seven.FrozenSmartAccessibility", qos: .userInitiated)
+    private static let operations = DispatchQueue(label: "Seven.AccessibilityModeSession", qos: .userInitiated)
     private let state = OSAllocatedUnfairLock(initialState: State())
     private let cleanup = OSAllocatedUnfairLock<Task<Void, Never>?>(initialState: nil)
     private var isFinished: Bool { cleanup.withLock { $0 != nil } }
-    private let attributes: any FrozenSmartAccessibilityAttributes
-    private let restorations: FrozenSmartAccessibilityRestorations
-    init(attributes: any FrozenSmartAccessibilityAttributes = SystemFrozenSmartAccessibilityAttributes(),
-         restorations: FrozenSmartAccessibilityRestorations = .shared) {
+    private let attributes: any AccessibilityModeAttributes
+    private let restorations: AccessibilityModeRestorations
+    init(attributes: any AccessibilityModeAttributes = SystemAccessibilityModeAttributes(),
+         restorations: AccessibilityModeRestorations = .shared) {
         self.attributes = attributes
         self.restorations = restorations
     }
@@ -63,7 +63,7 @@ struct FrozenSmartAccessibilitySession: Sendable {
     func prepare(_ pid: pid_t) -> Bool {
         Self.operations.sync { state.withLock { state in
             guard !isFinished, !restorations.isTerminating, state.prepared.insert(pid).inserted else { return false }
-            for attribute in FrozenSmartAccessibilityAttribute.allCases {
+            for attribute in AccessibilityModeAttribute.allCases {
                 guard let previous = attributes.read(attribute, in: pid) else { continue }
                 if previous || isFinished || restorations.isTerminating { return false }
                 attributes.set(true, for: attribute, in: pid)

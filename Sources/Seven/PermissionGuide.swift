@@ -7,19 +7,16 @@ import SwiftUI
 final class PermissionGuide {
     enum Permission {
         case accessibility
-        case screenRecording
 
         var title: String {
             switch self {
             case .accessibility: L10n.text("accessibility")
-            case .screenRecording: L10n.text("screenRecording")
             }
         }
 
         var settingsURL: URL? {
             let anchor = switch self {
             case .accessibility: "Privacy_Accessibility"
-            case .screenRecording: "Privacy_ScreenCapture"
             }
             return URL(string: "x-apple.systempreferences:com.apple.preference.security?\(anchor)")
         }
@@ -27,7 +24,6 @@ final class PermissionGuide {
         var restartHint: String? {
             switch self {
             case .accessibility: nil
-            case .screenRecording: L10n.text("reopenSevenAfterEnablingThisPermission")
             }
         }
     }
@@ -37,7 +33,6 @@ final class PermissionGuide {
     }, isGranted: {
         switch $0 {
         case .accessibility: SelectionReader.isAccessibilityTrusted
-        case .screenRecording: CGPreflightScreenCaptureAccess()
         }
     })
 

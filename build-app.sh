@@ -56,7 +56,6 @@ fi
 # Exit early if signing credentials are missing, preserving the existing trial bundle.
 signing_arguments=(--force)
 identity_record=""
-release_signing=false
 if [[ -n "${SEVEN_SIGN_IDENTITY:-}" ]]; then
   identity_record="$(find_signing_identity "$SEVEN_SIGN_IDENTITY")"
   if [[ -z "$identity_record" ]]; then
@@ -69,7 +68,6 @@ fi
 
 if [[ -n "$identity_record" ]]; then
   IFS=$'\t' read -r signing_identity identity_name <<< "$identity_record"
-  [[ "$identity_name" != "Developer ID Application:"* ]] || release_signing=true
   case "$identity_name" in
     "Developer ID Application:"*|"Apple Development:"*|"Apple Distribution:"*|"Mac Developer:"*|"3rd Party Mac Developer Application:"*)
       signing_arguments+=(--options runtime --timestamp)
@@ -145,11 +143,6 @@ if [[ "$universal" == true ]]; then
 else
   build_slice "$tmp_dir/Seven"
 fi
-sparkle_source="$binary_dir/Sparkle.framework"
-if [[ ! -f "$sparkle_source/Versions/Current/Sparkle" ]]; then
-  print -u2 "SwiftPM 构建目录中缺少 Sparkle.framework。"
-  exit 1
-fi
 
 # actool generates both layered icons for macOS 26 and flat fallback icons for macOS 14/15.
 compiled_assets="$tmp_dir/compiled"
@@ -164,16 +157,9 @@ if [[ ! -s "$compiled_assets/Assets.car" || ! -s "$compiled_assets/AppIcon.icns"
   print -u2 "actool 未生成应用图标，请使用 Xcode 26 或更新版本。"
   exit 1
 fi
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/BrandIcons" "$app/Contents/Frameworks"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/BrandIcons"
 cp "$tmp_dir/Seven" "$app/Contents/MacOS/Seven"
-framework="$app/Contents/Frameworks/Sparkle.framework"
-cp -RP "$sparkle_source" "$framework"
 cp "$project_dir/Info.plist" "$app/Contents/Info.plist"
-if [[ "$configuration" != release || -n "$variant" || "$release_signing" == false ]]; then
-  # Even if the source includes the production public key, dev and locally signed builds must not be replaced by release updates.
-  plutil -remove SUFeedURL "$app/Contents/Info.plist"
-  plutil -remove SUPublicEDKey "$app/Contents/Info.plist"
-fi
 if [[ -n "$variant" ]]; then
   /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $bundle_identifier" "$app/Contents/Info.plist"
   /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $app_name" "$app/Contents/Info.plist"
@@ -198,13 +184,6 @@ if (( ${#brand_icons} == 0 )); then
 fi
 cp "${brand_icons[@]}" "$app/Contents/Resources/BrandIcons/"
 chmod 755 "$app/Contents/MacOS/Seven"
-sparkle_version="$framework/Versions/Current"
-# Sparkle's Downloader may carry network entitlements; preserve its signing entitlements separately.
-codesign "${signing_arguments[@]}" "$sparkle_version/XPCServices/Installer.xpc"
-codesign "${signing_arguments[@]}" --preserve-metadata=entitlements "$sparkle_version/XPCServices/Downloader.xpc"
-codesign "${signing_arguments[@]}" "$sparkle_version/Autoupdate"
-codesign "${signing_arguments[@]}" "$sparkle_version/Updater.app"
-codesign "${signing_arguments[@]}" "$framework"
 codesign "${signing_arguments[@]}" --identifier "$bundle_identifier" "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
 

@@ -5,7 +5,7 @@
 <h1 align="center">Seven</h1>
 
 <p align="center">
-  <strong>Una app nativa en la barra de menús de macOS para traducción con IA, anotación de capturas y OCR local.</strong>
+  <strong>Una app nativa en la barra de menús de macOS para traducción con IA.</strong>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 <h3 align="center"><a href="https://github.com/crismakes/Seven/releases/latest">Descargar última versión</a></h3>
 
-<p align="center">Firmada y notarizada por Apple · Actualizaciones automáticas integradas · Código abierto (MIT)</p>
+<p align="center">Firmada y notarizada por Apple · Código abierto (MIT)</p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong>
@@ -29,8 +29,7 @@
 
 ### Traduce y reescribe en cualquier app
 
-- **Traducción de selección, entrada y captura** — Resalta texto en cualquier app, abre el panel de entrada o captura texto de imágenes y subtítulos, alternando automáticamente entre tus dos idiomas preferidos.
-- **Traducción sobre la imagen** — Selecciona un área directamente o desde la barra de captura para superponer la traducción sobre la imagen; alterna entre el original y el resultado, copia, guarda o sigue editando.
+- **Traducción de selección y entrada** — Resalta texto en cualquier app o abre el panel de entrada, alternando automáticamente entre tus dos idiomas preferidos.
 - **Traducir y reemplazar** — Redacta en tu idioma dentro de un chat o campo editable y reemplázalo en el mismo sitio por la traducción.
 - **Varios servicios, prompts de IA e historial** — Incluye Apple Translation, Youdao, Google y un diccionario offline inglés–chino descargable, además de OpenAI, Claude, Gemini, DeepSeek o endpoints compatibles con prompts personalizados, Markdown, lectura en voz alta y exportación a JSON/Markdown.
 
@@ -41,86 +40,35 @@
       <sub><b>Traducir selección</b> — resalta texto en cualquier app y tradúcelo al instante</sub>
     </td>
     <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-translate.gif" width="400" alt="Demostración de traducción de captura" /><br />
-      <sub><b>Traducir captura</b> — captura texto en imágenes o subtítulos y tradúcelo en tu Mac</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-image-translation.gif" width="400" alt="Demostración de traducción sobre la imagen" /><br />
-      <sub><b>Traducción sobre la imagen</b> — superpone la traducción en su sitio, compara y exporta</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-translate-replace.gif" width="400" alt="Demostración de traducir y reemplazar" /><br />
-      <sub><b>Traducir y reemplazar</b> — redacta en tu idioma y reemplázalo directamente en chats o campos de texto</sub>
-    </td>
-  </tr>
-</table>
-
-### Captura, anota y fija en pantalla
-
-- **Regiones, ventanas y selección inteligente** — Congela la pantalla para seleccionar áreas, ventanas o controles de la interfaz, combinar varias ventanas, restaurar la última región o copiar colores HEX.
-- **Anotación no destructiva** — Añade flechas, formas, llamadas numeradas, texto, pixelado o foco destacado con deshacer/rehacer, exportación PNG/JPG a resolución original y menú Compartir de macOS. En el editor de capturas con desplazamiento puedes recorrer la imagen.
-- **Captura con desplazamiento** — Desplázate arriba o abajo para unir una captura larga con vista previa en vivo, y después anota, copia, guarda, fija o extrae texto.
-- **Notas e imágenes fijadas** — Mantén capturas, imágenes del portapapeles o texto sobre otras ventanas con zoom, opacidad y reanotación en el sitio.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-annotate.gif" width="400" alt="Demostración de anotación de capturas" /><br />
-      <sub><b>Captura y anotación</b> — marca áreas con herramientas no destructivas y exporta con nitidez</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-scrolling-capture.gif" width="400" alt="Demostración de captura con desplazamiento" /><br />
-      <sub><b>Captura con desplazamiento</b> — unión fluida a 60fps con vista previa en directo para páginas largas</sub>
-    </td>
-  </tr>
-</table>
-
-### OCR local y personalización
-
-- **OCR local y formato inteligente** — Apple Vision reconoce texto sin conexión, con selección directa sobre la imagen original, reorganización de párrafos, copia silenciosa al portapapeles e importación desde Finder, arrastrar y soltar o portapapeles. En los ajustes de OCR puedes desactivar la detección automática de códigos QR, la copia automática de resultados o la selección de texto en la imagen original.
-- **OCR visual con IA (opcional)** — El reconocimiento inicial y el OCR silencioso siempre usan Apple Vision en local; también puedes añadir modelos con visión en Ajustes y la imagen actual solo se envía al endpoint elegido cuando seleccionas ese servicio o vuelves a ejecutarlo.
-- **Temas y preferencias** — Configura atajos globales, orden de servicios de traducción y OCR, barra de captura y seis idiomas de interfaz; elige temas distintos para modo claro y oscuro mientras Ajustes conserva el aspecto nativo de macOS con el color de acento del tema.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-ocr.gif" width="400" alt="Demostración de OCR local" /><br />
-      <sub><b>OCR local</b> — captura cualquier zona para extraer, editar, reorganizar o traducir texto</sub>
-    </td>
-    <td align="center" width="50%">
       <img src="Docs/assets/demo-settings.gif" width="400" alt="Demostración de ajustes y personalización" /><br />
-      <sub><b>Ajustes y temas</b> — personaliza atajos, servicios, barras de herramientas y apariencia</sub>
+      <sub><b>Ajustes y temas</b> — personaliza atajos, servicios y apariencia</sub>
     </td>
   </tr>
 </table>
+
+### Temas y preferencias
+
+- **Temas y preferencias** — Configura atajos globales, orden de servicios de traducción y seis idiomas de interfaz; elige temas distintos para modo claro y oscuro mientras Ajustes conserva el aspecto nativo de macOS con el color de acento del tema.
 
 ## Descarga
 
 Seven funciona en **macOS 14.0 (Sonoma) o posterior** en Apple Silicon e Intel.
 
-**Instalar con Homebrew:**
-
-```sh
-brew install --cask crismakes/tap/seven
-```
-
-**O descargar directamente:**
+**Descarga directa:**
 
 1. En **Assets**, descarga y abre el archivo `.dmg`, o descarga y descomprime el `.zip`. [Última versión en GitHub](https://github.com/crismakes/Seven/releases/latest)
 2. Arrastra **Seven** a **Aplicaciones** y ábrela desde allí.
 
-Seven busca actualizaciones automáticamente. En **Ajustes → Acerca de**, puedes comprobar manualmente o activar **Descargar e instalar automáticamente**. Las versiones firmadas y notarizadas aparecen en el [feed de actualizaciones](appcast.xml).
+Las versiones están firmadas y notarizadas. Descarga las nuevas versiones desde la página de [GitHub Releases](https://github.com/crismakes/Seven/releases).
 
-Concede permiso de **Accesibilidad** para la selección entre apps, Traducir y reemplazar y la selección inteligente opcional. Concede **Grabación de pantalla** para capturas, captura con desplazamiento, traducción de capturas y OCR de pantalla.
+Concede permiso de **Accesibilidad** para la selección entre apps y Traducir y reemplazar.
 
 ## Privacidad
 
 - **Cero telemetría** — Seven no recopila estadísticas de uso.
 - **Credenciales en tu Mac** — Las claves API se guardan por instancia de servicio en un archivo local (permisos `0700` en directorio y `0600` en archivo) y se excluyen de exportaciones y registros.
-- **OCR local y envíos opcionales** — El reconocimiento inicial y el OCR silencioso siempre se ejecutan en local con Apple Vision; la imagen actual solo se envía a un endpoint remoto cuando seleccionas un servicio de OCR visual con IA o vuelves a ejecutarlo. La traducción en línea envía el texto únicamente al proveedor elegido. Si la detección local de idioma no es concluyente, el detector en línea seleccionado (Youdao por defecto) puede recibir hasta 500 caracteres de la entrada; puedes cambiar a detección solo local en Ajustes. La síntesis de voz usa Youdao por defecto y solo solicita audio cuando inicias la reproducción.
-- **Diagnósticos técnicos** — El panel de diagnóstico está oculto en las versiones oficiales. Los registros de desarrollo solo guardan eventos y métricas técnicas como tiempos y dimensiones, excluyendo textos del usuario, portapapeles, OCR, imágenes, títulos de ventanas y credenciales.
+- **Traducción en línea y detección local de idioma** — La traducción en línea envía el texto únicamente al proveedor elegido. Si la detección local de idioma no es concluyente, el detector en línea seleccionado (Youdao por defecto) puede recibir hasta 500 caracteres de la entrada; puedes cambiar a detección solo local en Ajustes. La síntesis de voz usa Youdao por defecto y solo solicita audio cuando inicias la reproducción.
+- **Diagnósticos técnicos** — El panel de diagnóstico está oculto en las versiones oficiales. Los registros de desarrollo solo guardan eventos y métricas técnicas como tiempos y dimensiones, excluyendo textos del usuario, contenido del portapapeles, imágenes, títulos de ventanas y credenciales.
 
 ## Compilar desde el código fuente
 
@@ -151,9 +99,9 @@ Consulta las [guías de ingeniería (chino simplificado)](AGENTS.md) y la [guía
 
 ## Agradecimientos
 
-Seven utiliza [Sparkle](https://sparkle-project.org/) para las actualizaciones, [swift-markdown](https://github.com/swiftlang/swift-markdown) para el renderizado nativo de Markdown y [ECDICT](https://github.com/skywind3000/ECDICT) para el diccionario offline opcional inglés–chino.
+Seven utiliza [swift-markdown](https://github.com/swiftlang/swift-markdown) para el renderizado nativo de Markdown y [ECDICT](https://github.com/skywind3000/ECDICT) para el diccionario offline opcional inglés–chino.
 
-Su flujo de trabajo también se inspira en grandes utilidades de macOS como Bob, Easydict y Snipaste.
+Su flujo de trabajo también se inspira en grandes utilidades de macOS como Bob y Easydict.
 
 Enlace de la comunidad: [LINUX DO](https://linux.do/).
 

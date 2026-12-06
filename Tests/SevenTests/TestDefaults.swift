@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import XCTest
 
@@ -8,3 +9,10 @@ extension XCTestCase {
         return defaults
     }
 }
+
+/// Flattens AppKit view trees so tests can find hosted controls without depending on layout structure.
+@MainActor
+func viewDescendants(of view: NSView) -> [NSView] {
+    view.subviews + view.subviews.flatMap { viewDescendants(of: $0) }
+}
+

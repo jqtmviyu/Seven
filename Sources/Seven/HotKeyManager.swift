@@ -12,7 +12,7 @@ struct KeyboardShortcut: Codable, Equatable, Sendable {
         carbonModifiers: UInt32(optionKey),
         keyLabel: "D"
     )
-    /// Input translation defaults to ⌥A, adjacent to screenshot (⌥S) and selection translation (⌥D).
+    /// Input translation defaults to ⌥A, next to selection translation (⌥D).
     static let inputDefault = KeyboardShortcut(
         keyCode: UInt32(kVK_ANSI_A),
         carbonModifiers: UInt32(optionKey),
@@ -20,17 +20,6 @@ struct KeyboardShortcut: Codable, Equatable, Sendable {
     )
     static let replacementDefault = KeyboardShortcut(
         keyCode: UInt32(kVK_ANSI_T), carbonModifiers: UInt32(controlKey | optionKey), keyLabel: "T"
-    )
-    static let screenshotDefault = KeyboardShortcut(
-        keyCode: UInt32(kVK_ANSI_S),
-        carbonModifiers: UInt32(optionKey),
-        keyLabel: "S"
-    )
-    static let regionCaptureDefault = KeyboardShortcut(
-        keyCode: UInt32(kVK_ANSI_S), carbonModifiers: UInt32(controlKey | optionKey), keyLabel: "S"
-    )
-    static let ocrCaptureDefault = KeyboardShortcut(
-        keyCode: UInt32(kVK_ANSI_O), carbonModifiers: UInt32(controlKey | optionKey), keyLabel: "O"
     )
 
     /// Splits into individual keys in display order for rendering keycaps, e.g. ["⌥", "D"].
@@ -138,13 +127,6 @@ private let sevenHotKeyHandler: EventHandlerUPP = { _, event, userData in
 
 @MainActor
 final class HotKeyManager: ObservableObject {
-    static let regionCaptureStorageKey = "regionCaptureHotKey.v1"
-
-    static func regionCapture(defaults: UserDefaults? = .standard, scope: Scope = .global) -> HotKeyManager {
-        HotKeyManager(defaults: defaults, storageKey: regionCaptureStorageKey, defaultShortcut: .regionCaptureDefault,
-                      identifierID: 7, actionLabel: "截图", allowsUnset: true, scope: scope)
-    }
-
     @Published private(set) var shortcut: KeyboardShortcut
     @Published private var status = LocalizedMessage.verbatim("")
     var statusMessage: String { status.text }

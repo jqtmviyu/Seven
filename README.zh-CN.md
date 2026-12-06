@@ -5,7 +5,7 @@
 <h1 align="center">Seven</h1>
 
 <p align="center">
-  <strong>原生 macOS 菜单栏效率工具，集 AI 翻译、截图标注与本机 OCR 于一身。</strong>
+  <strong>原生 macOS 菜单栏效率工具，专注 AI 翻译。</strong>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 <h3 align="center"><a href="https://github.com/crismakes/Seven/releases/latest">下载最新版本</a></h3>
 
-<p align="center">Apple 签名公证 · 支持应用内自动更新 · MIT 开源</p>
+<p align="center">Apple 签名公证 · MIT 开源</p>
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
@@ -29,8 +29,7 @@
 
 ### 跨应用翻译与改写
 
-- **划词、输入与截图翻译** —— 在任意应用选中文字、呼出输入浮窗，或框选图片与视频字幕即可翻译，自动按第一、第二语言切换目标语。
-- **原图翻译** —— 直接框选或从截图工具条发起，将译文原位回填到图片中；支持原图与译图切换，以及复制、保存或继续编辑。
+- **划词与输入翻译** —— 在任意应用选中文字或呼出输入浮窗即可翻译，自动按第一、第二语言切换目标语。
 - **翻译并替换** —— 在聊天框或编辑器选中文字后原地替换为译文，用母语起草、一键发出外语。
 - **多服务、AI 提示词与历史收藏** —— 内置 Apple 翻译、有道、Google 与可下载的离线英汉词典，支持接入 OpenAI、Claude、Gemini、DeepSeek 等兼容接口，支持自定义提示词、Markdown 排版、朗读及导出历史与收藏。
 
@@ -41,86 +40,35 @@
       <sub><b>划词翻译</b> —— 在任意应用选中文本，快捷键即时翻译</sub>
     </td>
     <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-translate.gif" width="400" alt="截图翻译演示" /><br />
-      <sub><b>截图翻译</b> —— 框选图片或字幕中的文字，本机识别并翻译</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-image-translation.gif" width="400" alt="原图翻译演示" /><br />
-      <sub><b>原图翻译</b> —— 框选图片原地回填译文，支持原图 / 译图切换与导出</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-translate-replace.gif" width="400" alt="翻译并替换演示" /><br />
-      <sub><b>翻译并替换</b> —— 在聊天或输入框用母语起草，一键原地替换为译文</sub>
-    </td>
-  </tr>
-</table>
-
-### 截图、标注与钉图
-
-- **区域、整窗与智能选区** —— 冻结屏幕后拖选区域、点选窗口或智能识别控件，支持组合多窗口、恢复上次选区与复制 HEX 色值。
-- **无损标注** —— 添加箭头、形状、序号、文字、马赛克与聚焦高亮，支持撤销重做、原分辨率导出 PNG/JPG 及 macOS 系统分享。 长截图编辑器支持滚动查看。
-- **滚动长截图** —— 向上或向下滚动时实时拼接与预览，完成后可继续标注、复制、保存、钉图或提取文字。
-- **悬浮钉图** —— 将截图、剪贴板图片或纯文字固定在屏幕最前，支持缩放、透明度调节与原位重新标注。
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-screenshot-annotate.gif" width="400" alt="截图标注演示" /><br />
-      <sub><b>截图标注</b> —— 自由框选、无损标注并一键导出或复制</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-scrolling-capture.gif" width="400" alt="滚动长截图演示" /><br />
-      <sub><b>滚动长截图</b> —— 60fps 流畅采集与实时预览，轻松拼接长页面</sub>
-    </td>
-  </tr>
-</table>
-
-### 本机 OCR 与个性化设置
-
-- **本机 OCR 与智能排版** —— Apple Vision 离线识别文字，支持原图直接划选、智能分栏排版、静默复制到剪贴板，以及通过 Finder、拖放或剪贴板导入图片。 可在 OCR 设置关闭自动识别二维码、结果自动复制或原图文字选择。
-- **AI 视觉识别（可选）** —— 初次识别与静默 OCR 始终使用本机 Vision；也可在设置中接入视觉模型服务，仅在你主动切换来源或重新识别时将当前图片发送到所选端点。
-- **主题外观与自定义** —— 自由调整快捷键、翻译与 OCR 服务顺序、截图工具条与六种界面语言；浅色 / 深色可分别选用内置主题，设置窗口保留 macOS 原生外观，仅带主题强调色。
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="Docs/assets/demo-ocr.gif" width="400" alt="OCR 提取文字演示" /><br />
-      <sub><b>OCR 提取文字</b> —— 框选任意区域提取正文，支持原图对照、智能排版与送译</sub>
-    </td>
-    <td align="center" width="50%">
       <img src="Docs/assets/demo-settings.gif" width="400" alt="设置与主题演示" /><br />
-      <sub><b>设置与主题</b> —— 自由配置快捷键、翻译与 OCR 服务、工具条及主题外观</sub>
+      <sub><b>设置与主题</b> —— 自由配置快捷键、翻译服务及主题外观</sub>
     </td>
   </tr>
 </table>
+
+### 主题外观与自定义
+
+- **主题外观与自定义** —— 自由调整快捷键、翻译服务顺序与六种界面语言；浅色 / 深色可分别选用内置主题，设置窗口保留 macOS 原生外观，仅带主题强调色。
 
 ## 下载
 
 支持 **macOS 14.0（Sonoma）及以上版本**，兼容 Apple 芯片和 Intel Mac。
 
-**使用 Homebrew 安装：**
-
-```sh
-brew install --cask crismakes/tap/seven
-```
-
-**或直接下载安装包：**
+**直接下载安装包：**
 
 1. 在 **Assets** 中下载并打开 `.dmg`，也可以下载并解压 `.zip`。 [GitHub 最新版本](https://github.com/crismakes/Seven/releases/latest)
 2. 将 **Seven** 拖入 **Applications（应用程序）**，再从应用程序文件夹打开。
 
-Seven 会自动检查更新。你也可以在「设置 → 关于」手动检查，或开启「自动下载并安装」。已签名并公证的版本列在[更新源](appcast.xml)中。
+版本已签名并公证。请前往 [GitHub Releases](https://github.com/crismakes/Seven/releases) 页面下载新版本。
 
-跨应用划词、「翻译并替换」和可选的智能选区需要**辅助功能**权限。截图、长截图、截图翻译和屏幕 OCR 需要**屏幕录制**权限。
+跨应用划词与「翻译并替换」需要**辅助功能**权限。
 
 ## 隐私
 
 - **零遥测** —— Seven 不收集使用统计。
 - **凭据留在本机** —— API Key 按服务实例存入本地文件，目录权限为 `0700`，文件权限为 `0600`。导出和日志均不包含密钥。
-- **本机 OCR 与按需联网** —— 初次识别与静默 OCR 始终由 Apple Vision 在本机完成；仅在你主动选择远程 AI 视觉识别服务或重新识别时，当前图片才会发往所选端点。使用在线翻译时，文本会发给所选服务。若本机语种识别不确定，所选联网检测服务（默认有道）最多可收到 500 个字符的翻译输入，也可在设置中选择仅本机识别。语音合成默认使用有道，主动朗读时才请求在线语音。
-- **技术诊断** —— 正式版隐藏诊断入口。开发版日志只记录技术事件、耗时、尺寸等指标，不记录原文、译文、剪贴板或 OCR 内容、图像、窗口标题和凭据。
+- **在线翻译与本机语种检测** —— 使用在线翻译时，文本会发给所选服务。若本机语种识别不确定，所选联网检测服务（默认有道）最多可收到 500 个字符的翻译输入，也可在设置中选择仅本机识别。语音合成默认使用有道，主动朗读时才请求在线语音。
+- **技术诊断** —— 正式版隐藏诊断入口。开发版日志只记录技术事件、耗时、尺寸等指标，不记录原文、译文、剪贴板内容、图像、窗口标题和凭据。
 
 ## 从源码构建
 
@@ -151,9 +99,9 @@ SwiftPM 首次构建时下载锁定的依赖。打包脚本优先使用 `SEVEN_S
 
 ## 致谢
 
-Seven 的应用更新使用 [Sparkle](https://sparkle-project.org/)，原生 Markdown 排版使用 [swift-markdown](https://github.com/swiftlang/swift-markdown)，可选离线英汉词典数据来自 [ECDICT](https://github.com/skywind3000/ECDICT)。
+Seven 的原生 Markdown 排版使用 [swift-markdown](https://github.com/swiftlang/swift-markdown)，可选离线英汉词典数据来自 [ECDICT](https://github.com/skywind3000/ECDICT)。
 
-产品体验也受到 Bob、Easydict、Snipaste 等优秀 macOS 工具的启发。
+产品体验也受到 Bob、Easydict 等优秀 macOS 工具的启发。
 
 社区友链：[LINUX DO](https://linux.do/)。
 

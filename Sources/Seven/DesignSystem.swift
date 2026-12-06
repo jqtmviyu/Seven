@@ -213,8 +213,6 @@ enum Design {
         static var controlFont: NSFont { NSFont.systemFont(ofSize: NSFont.systemFontSize(for: .regular)) }
         static var controlTextFont: Font { Font(controlFont) }
         static let logMinimumHeight: CGFloat = 240
-        /// App icon display size in the About pane.
-        static let aboutIconSize: CGFloat = 80
         /// Continuous rounded-square badge and inner glyph for sidebar feature icons.
         static let sidebarIconSize: CGFloat = 20
         static let sidebarIconRadius: CGFloat = 5.5
@@ -231,199 +229,16 @@ enum Design {
         static let sliderWidth: CGFloat = 168
     }
 
-    /// Visual metrics for the screenshot dimming mask and selection border.
-    enum ScreenshotCapture {
-        static let maskFill = NSColor.black.withAlphaComponent(0.5)
-        static let borderWidth: CGFloat = 1
-        static let cornerWidth: CGFloat = 3
-        static let cornerMinimumSize: CGFloat = 20
-        static let cornerOutside: CGFloat = 2
-        static let cornerInside: CGFloat = 15
-        /// Screenshot hints use a dark card with white keycaps.
-        static let hintEdgeInset: CGFloat = 20
-        static let hintHoverDistance: CGFloat = 12
-        static let hintWidth: CGFloat = 208
-        static let hintInset: CGFloat = 12
-        static let hintRowHeight: CGFloat = 28
-        static let hintTitleHeight: CGFloat = 20
-        static let hintTitleSpacing: CGFloat = 8
-        static let hintRadius: CGFloat = 12
-        static let hintKeySize: CGFloat = 22
-        static let hintKeyRadius: CGFloat = 5
-        static let hintKeyGap: CGFloat = 12
-        static let hintFill = NSColor(deviceRed: 0.10, green: 0.13, blue: 0.15, alpha: 0.88)
-        static let hintBorder = NSColor.white.withAlphaComponent(0.18)
-        static let hintText = NSColor.white
-        static let hintKeyFill = NSColor(deviceWhite: 0.96, alpha: 1)
-        static let hintKeyText = NSColor(deviceWhite: 0.12, alpha: 1)
-        static let hintTitleFont = NSFont.systemFont(ofSize: 14, weight: .semibold)
-        static let hintBodyFont = NSFont.systemFont(ofSize: 12, weight: .medium)
-        static let hintKeyFont = NSFont.systemFont(ofSize: 13, weight: .medium)
-    }
 
-    /// Loupe sampling and grid dimensions for region-selection preview only.
-    enum ScreenshotMagnifier {
-        static let size: CGFloat = 120
-        static let distance: CGFloat = 10
-        static let sizeAndDistance: CGFloat = 130
-        static let crosshairAxis: CGFloat = 58
-        static let crosshairGapStart: CGFloat = 55
-        static let crosshairGapEnd: CGFloat = 60
-        static let crosshairWidth: CGFloat = 5
-        static let labelLight = NSColor.white
-        static let labelDark = NSColor.black
-        static let sampleSide: CGFloat = 12
-        static let sampleRadius: CGFloat = 6
-        static let gridStep: CGFloat = 5
-        static let gridOffset: CGFloat = 0.5
-        static let gridColor = NSColor.gray.withAlphaComponent(0.25)
-        static let outerLineWidth: CGFloat = 2
-        static let centerLineWidth: CGFloat = 1
-        static let centerBoxSide: CGFloat = 6.5
-        static let smallFont = NSFont.systemFont(ofSize: 8)
-        static let outerInset: CGFloat = 1
-        static let outerSide: CGFloat = 118
-        static let centerOrigin: CGFloat = 54.5
-    }
 
-    /// Full-image preview shown outside the selection during scrolling capture.
-    enum ScreenshotShadow {
-        static let blur:CGFloat=12
-        static let offset=NSSize(width:0,height:-3)
-        static let inset:CGFloat=39
-        static let defaultOpacity:Double=0.25
-        static func color(rgb:Int,alpha:Double)->NSColor {NSColor(srgbRed:Double((rgb>>16)&255)/255,green:Double((rgb>>8)&255)/255,blue:Double(rgb&255)/255,alpha:alpha)}
-    }
-    enum ScreenshotSave { static let jpegBackground = NSColor.white }
 
-    enum ScreenshotPin {
-        /// Transparent alignment padding allowing Retina pinned screenshots to nudge by a single physical pixel within integer window coordinates.
-        static let drawingInset: CGFloat = 1
-        static let menuHintPosition: CGFloat = 210
-        static let menuFont = NSFont.menuFont(ofSize: 13)
-        static let closeSize: CGFloat = 20
-        static let closeSymbolSize: CGFloat = 7
-        static let closeSymbolStrokeWidth: CGFloat = 1.5
-        static let closeBorderWidth: CGFloat = 1
-        static let closeFill = NSColor(srgbRed: 0.16, green: 0.16, blue: 0.16, alpha: 1)
-        static let closeInset: CGFloat = 4
-        static let textWidth: CGFloat = 480
-        static let textInset: CGFloat = 20
-    }
 
-    enum ScreenshotScroll {
-        static let previewWidth: CGFloat = 200
-        static let previewHeight: CGFloat = 640
-        /// Move inside the selection when available container height is insufficient to avoid squashing into a narrow horizontal strip.
-        static let minimumPreviewSpace: CGFloat = 120
-        static let minimumPreviewWidth: CGFloat = 160
-        /// Tracked capture viewport indicator; drawn on the preview only, never baked into the final image.
-        static let viewportLineWidth: CGFloat = 1
-        static let viewportCornerWidth: CGFloat = 2
-        static let viewportCornerLength: CGFloat = 8
-        /// Reserves top and bottom toolbar clearance for centered editing without downscaling exported pixels.
-        static let editorInset: CGFloat = 96
-    }
 
-    /// Local OCR result window: minimum usable dimensions for the language bar, source image comparison, and text editor.
-    enum OCR {
-        /// Time a failed task remains readable in the floating status overlay.
-        static let failureFeedbackDuration: Duration = .seconds(5)
-        static let windowSize = NSSize(width: 760, height: 560)
-        static let comparisonSize = NSSize(width: 1040, height: 680)
-        // Both views share the same minimum window size to fit both panes and margins without resizing the window frame on switch.
-        static let minimumSize = NSSize(width: minimumPanelWidth * 2 + Design.Space.m + Design.Space.l * 2, height: 360)
-        /// Shared lower bound for the image and text panes; accommodates the bottom icons and language button in the text pane.
-        static let minimumPanelWidth: CGFloat = 320
-        static let minimumZoom: CGFloat = 0.05
-        static let maximumZoom: CGFloat = 16
-        static let wheelZoomSensitivity: CGFloat = 0.04
-        static let preciseZoomSensitivity: CGFloat = 0.005
-        static let languageHeight: CGFloat = 32
-        static let actionSize: CGFloat = 28
-        static let topBarHeight: CGFloat = 32
-        static let topPanelGap: CGFloat = 4
-        static let bottomActionsVerticalInset = Design.Space.xs
-        static let languageHorizontalInset: CGFloat = 12
-        static let minimumTextHeight: CGFloat = 160
-    }
 
-    enum ScreenshotEditor {
-        /// Shared appearance for the main screenshot toolbar and active tool options bar.
-        static let toolbarButtonSize: CGFloat = 28
-        static let toolbarSymbolSize: CGFloat = 17
-        static let toolbarButtonRadius: CGFloat = 8
-        static let toolbarRadius: CGFloat = 14
-        static let toolbarBorderOpacity: CGFloat = 0.65
-        static let toolbarShadowInset: CGFloat = 20
-        static let toolbarShadowBlur: CGFloat = 9
-        static let toolbarShadowOffset = CGSize(width: 0, height: -3)
-        static let toolbarShadowOpacity: CGFloat = 0.16
-        static let toolbarItemSpacing: CGFloat = 4
-        static let toolbarBarInset: CGFloat = 6
-        static let toolbarOptionsSpacing: CGFloat = 12
-        static let toolbarControlHeight: CGFloat = 24
-        /// Secondary options bar has a fixed height; option count only affects width.
-        static let toolbarOptionsHeight: CGFloat = 40
-        /// Compact width/height and aspect-ratio badge above the selection's top-left corner.
-        static let sizeToolbarHeight = toolbarOptionsHeight * 0.6
-        static let sizeControlHeight: CGFloat = 16
-        static let sizeFieldWidth: CGFloat = 48
-        static let sizeRatioMinimumWidth: CGFloat = 14
-        /// Compensates for invisible trailing padding on the native menu chevron to balance visible horizontal margins.
-        static let sizeRatioTrailingInset: CGFloat = 5
-        static let sizeFieldRadius: CGFloat = 4
-        static let sizeSymbolSize: CGFloat = 12
-        static let sizeToolbarRadius: CGFloat = 7
-        static let sizeSliderWidth: CGFloat = 64
-        static let sizeDividerHeight: CGFloat = 12
-        static let annotationNumberFontRatio: CGFloat = 0.8
-        static let annotationMarkerGap: CGFloat = 12
-        static let highlighterOpacity: CGFloat = 0.35
-        static let highlighterRadius: CGFloat = 3
-        static let highlighterTextPadding: CGFloat = 2
-        /// Hollow highlighter brush cursor: white outer ring, black inner ring, transparent center.
-        static let highlighterCursorWidth: CGFloat = 10
-        static let highlighterCursorMinimumHeight: CGFloat = 14
-        static let highlighterCursorBlackWidth: CGFloat = 2
-        static let highlighterCursorWhiteWidth: CGFloat = 1
-        static let toolbarSliderWidth: CGFloat = 84
-        static let toolbarOptionSegmentWidth: CGFloat = 28
-        static let toolbarGlyphLineWidth: CGFloat = 1.5
-        static let toolbarSwatchSize: CGFloat = 18
-        static let toolbarTrackHeight: CGFloat = 3
-        static let valueBubbleHorizontalInset: CGFloat = 12
-        static let valueBubbleVerticalInset: CGFloat = 10
-        static let toolbarDividerWidth: CGFloat = 1
-        static let toolbarDividerHeight: CGFloat = 24
-        static let annotationLineWidth: CGFloat = 2
-        static let annotationDotRatio: CGFloat = 0.22
-        static let annotationNumberRatio: CGFloat = 0.525
-        static let annotationTextGap: CGFloat = 12
-        static let defaultFocusOpacity: CGFloat = 0.7
-        static let defaultFillOpacity: CGFloat = 0.25
-        static let defaultCornerRadius: CGFloat = 8
-        static let maximumCornerRadius: CGFloat = 80
-        static let handleSize: CGFloat = 8
-        static let textSize: CGFloat = 18
-        /// Default red color for image annotations.
-        static let defaultStrokeColor = NSColor.red
-        static func restoredColor(_ rgba: [Double]) -> NSColor {
-            guard rgba.count == 4 else { return defaultStrokeColor }
-            return NSColor(srgbRed: rgba[0], green: rgba[1], blue: rgba[2], alpha: rgba[3])
-        }
-        static func font(size: CGFloat) -> NSFont { .systemFont(ofSize: size) }
-        static func serialFont(_ size: CGFloat) -> NSFont { .systemFont(ofSize: size) }
-        /// Original lower opacity bound from CustomView scrollWheel:.
-        static let minimumPinOpacity: CGFloat = 0.1
-        /// Original DefaultPreferences sizeOfPinFillet=8.
-        static let handleFill = NSColor.white
-        static let highlightFill = NSColor.black
-    }
 
     /// Reusable sliding segmented control: content stays fixed while only the selection capsule moves.
     enum Segmented {
-        /// Two explicit size tiers: 24pt to align with native controls in Settings rows, and 28pt for the screenshot toolbar.
+        /// Two explicit size tiers: 24pt to align with native controls in Settings rows, and 28pt for roomier toolbars.
         enum Size {
             case compact, regular
             var height: CGFloat { self == .compact ? Settings.controlHeight : Segmented.height }
@@ -447,20 +262,6 @@ enum Design {
         static let symbolBadgeRadius: CGFloat = 4
         static let symbolBadgeLineWidth: CGFloat = 1.5
         static let font = Text.settingsRow.nsFont
-    }
-    enum AnnotationEditor {
-        static let inset: CGFloat = 8
-        static let radius: CGFloat = 10
-        static let maximumAutoWidth: CGFloat = 400
-        static let textMeasurementPadding: CGFloat = 2
-        static let defaultWidth: CGFloat = 40
-        static let minimumWidth: CGFloat = 40
-        static let minimumHeight: CGFloat = 28
-        static let emptyAspectRatio: CGFloat = 1.25
-        static let borderWidth: CGFloat = 1.5
-        static let textBorderInset: CGFloat = 3
-        static let handleWidth: CGFloat = 3
-        static let handleHeight: CGFloat = 12
     }
 
     // MARK: Corner Radius
@@ -501,10 +302,6 @@ enum Design {
         static let settle: TimeInterval = 0.6
         /// Duration for tracking height as streamed text grows (frame-by-frame tracking, not a transition; higher values lag).
         static let follow: TimeInterval = 0.10
-        /// One top-to-bottom pass of the recognition beam while image translation runs; passes repeat from the top.
-        static let screenshotRecognitionSweep: TimeInterval = 1.8
-        /// Pause off screen between recognition beam passes.
-        static let screenshotRecognitionRest: TimeInterval = 0.35
         /// Frame interval for speaker wave animation (playback cadence, not a transition).
         static let speakerFrame: TimeInterval = 0.35
 
@@ -531,15 +328,10 @@ enum Design {
         /// Swap languages: right-over-left harpoons (⇌).
         static let swapLanguages = "seven.swap"
 
-        /// Fallback system symbols used when custom symbols are unavailable (e.g. running tests without packaging).
-        static let screenshotFocus = "squareshape.on.pattern.diagonalline"
-        /// Mosaic uses the standard black-and-white checkerboard symbol.
-        static let screenshotMosaic = "checkerboard.rectangle"
-        /// SVG template asset for the six-dot drag handle.
-        static let screenshotDrag = "ScreenshotDragHandle"
+        /// Fallback system symbol used when the custom symbol is unavailable (e.g. running tests without packaging).
         /// `translate` first ships in macOS 14.4; earlier macOS 14 releases show the closest older symbol.
         private static let customFallbacks = [
-            swapLanguages: "arrow.left.arrow.right", screenshotFocus: "square.on.square", "translate": "character.bubble"
+            swapLanguages: "arrow.left.arrow.right", "translate": "character.bubble"
         ]
 
         /// Resolves a symbol by name: checks system SF Symbols first, then Seven's bundled custom symbols, and finally falls back to a system symbol.

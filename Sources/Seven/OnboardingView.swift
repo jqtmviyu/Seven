@@ -7,7 +7,6 @@ struct OnboardingView: View {
     @ObservedObject private var interfaceLanguage = InterfaceLanguageState.shared
     @ObservedObject var launchAtLogin: LaunchAtLoginController
     @State private var accessibilityGranted = SelectionReader.isAccessibilityTrusted
-    @State private var screenRecordingGranted = CGPreflightScreenCaptureAccess()
 
     let flow: OnboardingFlow
     let authorize: (PermissionGuide.Permission) -> Void
@@ -51,8 +50,7 @@ struct OnboardingView: View {
                 refreshPermissions()
                 if launchAtLogin.state == .requiresApproval { launchAtLogin.refresh() }
                 if rowCenters.count == 2, mascotCenter != .zero,
-                   let reaction = flow.nextReaction(accessibility: accessibilityGranted,
-                    screenRecording: screenRecordingGranted, login: launchAtLogin.state) {
+                   let reaction = flow.nextReaction(accessibility: accessibilityGranted, login: launchAtLogin.state) {
                     let target = rowCenters[reaction] ?? mascotCenter
                     let dx = target.x - mascotCenter.x
                     let dy = mascotCenter.y - target.y
@@ -71,9 +69,6 @@ struct OnboardingView: View {
         return VStack(spacing: 0) {
             permissionRow(.accessibility, reaction: .accessibility, icon: "accessibility",
                           explanation: L10n.text("onboarding.accessibility"), granted: accessibilityGranted)
-            rowDivider
-            permissionRow(.screenRecording, reaction: .screenRecording, icon: "macwindow",
-                          explanation: L10n.text("onboarding.screenRecording"), granted: screenRecordingGranted)
             rowDivider
             login
                 .padding(.vertical, Design.Space.s)
@@ -180,10 +175,7 @@ struct OnboardingView: View {
 
     private func refreshPermissions() {
         let accessibility = SelectionReader.isAccessibilityTrusted
-        let screen = CGPreflightScreenCaptureAccess()
         if accessibility && !accessibilityGranted { flow.awaitSuccess(.accessibility) }
-        if screen && !screenRecordingGranted { flow.awaitSuccess(.screenRecording) }
         accessibilityGranted = accessibility
-        screenRecordingGranted = screen
     }
 }
